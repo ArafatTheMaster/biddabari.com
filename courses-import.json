@@ -1,0 +1,2481 @@
+{
+ "type": "lms-backup",
+ "courses": {
+  "one": {
+   "title": "P𝐫𝐢𝐦𝐚𝐫𝐲 ১ম ধাপ 𝐂𝐫𝐚𝐬𝐡 𝐋𝐢𝐯𝐞 𝐁𝐚𝐭𝐜𝐡",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 1,
+   "meta": {
+    "subs": [
+     {
+      "n": "Bangla",
+      "c": 4
+     },
+     {
+      "n": "English",
+      "c": 4
+     },
+     {
+      "n": "Math",
+      "c": 5
+     },
+     {
+      "n": "General Knowledge",
+      "c": 8
+     }
+    ],
+    "total": 21
+   }
+  },
+  "two": {
+   "title": "PRIMARY SPECIAL RECORDED COURSE",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 2,
+   "meta": {
+    "subs": [
+     {
+      "n": "Bangla Class Record",
+      "c": 12
+     },
+     {
+      "n": "English Class Record",
+      "c": 15
+     },
+     {
+      "n": "Math Class Record",
+      "c": 20
+     },
+     {
+      "n": "Bangladesh Affairs Class Record",
+      "c": 6
+     },
+     {
+      "n": "International Affairs Class Record",
+      "c": 5
+     },
+     {
+      "n": "Daily Science Class Record",
+      "c": 1
+     },
+     {
+      "n": "ICT Class Record",
+      "c": 1
+     }
+    ],
+    "total": 60
+   }
+  },
+  "three": {
+   "title": "BCS Premium Course",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 3,
+   "meta": {
+    "subs": [
+     {
+      "n": "Bangla Class",
+      "c": 18
+     },
+     {
+      "n": "English Class",
+      "c": 19
+     },
+     {
+      "n": "English Literature Class",
+      "c": 5
+     },
+     {
+      "n": "Math Class",
+      "c": 20
+     },
+     {
+      "n": "Bangladesh Affairs Class",
+      "c": 16
+     },
+     {
+      "n": "International Affairs Class",
+      "c": 12
+     },
+     {
+      "n": "Daily Science Class",
+      "c": 5
+     },
+     {
+      "n": "Mental Ability Class",
+      "c": 6
+     },
+     {
+      "n": "ICT Class",
+      "c": 5
+     },
+     {
+      "n": "Ethics Class",
+      "c": 2
+     },
+     {
+      "n": "Geography Class",
+      "c": 4
+     }
+    ],
+    "total": 112
+   }
+  },
+  "freehand": {
+   "title": "Applied Grammar & Freehand Writing Course",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 4,
+   "meta": {
+    "subs": [
+     {
+      "n": "Phase 01: Basic Section",
+      "c": 8
+     },
+     {
+      "n": "Phase 02: Intermediate Section",
+      "c": 4
+     },
+     {
+      "n": "Phase 03: Enlightening Section (Article Writers Tools)",
+      "c": 0
+     },
+     {
+      "n": "Phase 04: Pragmatic Section",
+      "c": 0
+     },
+     {
+      "n": "Phase 05: Bonus Sessions",
+      "c": 0
+     }
+    ],
+    "total": 12
+   }
+  },
+  "DailyStar": {
+   "title": "Newspaper Reading & Analysis Workshop",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 5,
+   "meta": {
+    "subs": [
+     {
+      "n": "Phase 01: Reading, Sentence Analysis",
+      "c": 10
+     },
+     {
+      "n": "Phase 02: Applied Grammar & Writing Aesthetics",
+      "c": 10
+     },
+     {
+      "n": "Phase 03: Comprehensive Vocabulary, Phrase",
+      "c": 10
+     },
+     {
+      "n": "Phase 04: Reports, Analysis, Comprehension",
+      "c": 10
+     }
+    ],
+    "total": 40
+   }
+  },
+  "four": {
+   "title": "Bonus : 11-20th Grade Premium Course",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 6,
+   "meta": {
+    "subs": [
+     {
+      "n": "Bangla",
+      "c": 12
+     },
+     {
+      "n": "English",
+      "c": 15
+     },
+     {
+      "n": "Math",
+      "c": 18
+     },
+     {
+      "n": "Bangladesh Affairs",
+      "c": 5
+     },
+     {
+      "n": "International Affairs",
+      "c": 4
+     },
+     {
+      "n": "Daily Science",
+      "c": 3
+     },
+     {
+      "n": "ICT",
+      "c": 2
+     }
+    ],
+    "total": 59
+   }
+  },
+  "five": {
+   "title": "11-20TH GRADE BOOSTER BATCH",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 7,
+   "meta": {
+    "subs": [
+     {
+      "n": "Bangla Recorded Class",
+      "c": 1
+     },
+     {
+      "n": "English Recorded Class",
+      "c": 1
+     },
+     {
+      "n": "Math Recorded Class",
+      "c": 1
+     },
+     {
+      "n": "General Knowledge Recorded Class",
+      "c": 1
+     }
+    ],
+    "total": 4
+   }
+  },
+  "six": {
+   "title": "11-20th Grade Gold Live Batch",
+   "desc": "",
+   "price": "",
+   "badge": "",
+   "order": 8,
+   "meta": {
+    "subs": [
+     {
+      "n": "Bangla",
+      "c": 0
+     },
+     {
+      "n": "English",
+      "c": 5
+     },
+     {
+      "n": "Math",
+      "c": 5
+     },
+     {
+      "n": "General Knowledge",
+      "c": 5
+     },
+     {
+      "n": "Bangladesh Affairs",
+      "c": 5
+     },
+     {
+      "n": "International Affairs",
+      "c": 5
+     },
+     {
+      "n": "Daily Science",
+      "c": 5
+     },
+     {
+      "n": "Information and Communication Technology",
+      "c": 5
+     }
+    ],
+    "total": 35
+   }
+  }
+ },
+ "content": {
+  "one": {
+   "subjects": [
+    {
+     "id": "ssg8wwr0u",
+     "name": "Bangla",
+     "pdf": "https://drive.google.com/drive/folders/1MpbsEKdmNXH91htDVNIKYAjT_dWD9YKg?usp=drive_link",
+     "lessons": [
+      {
+       "id": "lcypu8ilb",
+       "t": "Lecture- 1+2+3",
+       "v": "-RtDJPsPJjA"
+      },
+      {
+       "id": "luo1yho77",
+       "t": "Lecture- 4+5+6",
+       "v": "bews5T6FbAw"
+      },
+      {
+       "id": "l598lhz7b",
+       "t": "Lecture- 7+8+9",
+       "v": "gllQ24TVGBU"
+      },
+      {
+       "id": "l80rh5ktc",
+       "t": "Lecture- 10+11+12",
+       "v": "mBm-FaMR7zg"
+      }
+     ]
+    },
+    {
+     "id": "szq8th2lt",
+     "name": "English",
+     "pdf": "https://drive.google.com/drive/folders/1AC2unTsDY3Jb-FdFr3R5rKs5XPWzwpiv?usp=drive_link",
+     "lessons": [
+      {
+       "id": "lvddrvuzl",
+       "t": "Lecture- 1+2+3",
+       "v": "Ye1C2KVbUlc"
+      },
+      {
+       "id": "lgqi8gasm",
+       "t": "Lecture- 4+5+6",
+       "v": "AFPgpolsdyo"
+      },
+      {
+       "id": "ldr5ayksw",
+       "t": "Lecture- 7+8+9",
+       "v": "jaOLQuoEv3s"
+      },
+      {
+       "id": "l3wq2iz7d",
+       "t": "Lecture- 10",
+       "v": "KmpA4lViDBw"
+      }
+     ]
+    },
+    {
+     "id": "sdbnxzz6w",
+     "name": "Math",
+     "pdf": "https://drive.google.com/drive/folders/1ep_NCUejaa7JmWRPjO7kTm39L0oi_2cL?usp=drive_link",
+     "lessons": [
+      {
+       "id": "l6s88uryz",
+       "t": "Lecture- 1+2+3",
+       "v": "ENRaqv0Ddcs"
+      },
+      {
+       "id": "l3hkrko0q",
+       "t": "Lecture- 4+5+6",
+       "v": "NRb7x1QkNYA"
+      },
+      {
+       "id": "lyqx5h34h",
+       "t": "Lecture- 7+8+9",
+       "v": "j_lZcOZy60c"
+      },
+      {
+       "id": "lz5f49a49",
+       "t": "Lecture- 10+11+12 [1]",
+       "v": "YObq9ocU0wo"
+      },
+      {
+       "id": "lnjnqghzq",
+       "t": "Lecture- 10+11+12 [2]",
+       "v": "_xELjoutX-Q"
+      }
+     ]
+    },
+    {
+     "id": "sh7jt6n00",
+     "name": "General Knowledge",
+     "pdf": "https://drive.google.com/drive/folders/1barg386rss25iOF-XWQuRODmUZKpEo8p?usp=drive_link",
+     "lessons": [
+      {
+       "id": "l5myairmv",
+       "t": "Lecture-1+2+3",
+       "v": "zvOicu-hfCM"
+      },
+      {
+       "id": "lc1fgihd6",
+       "t": "Lecture-4+5+6",
+       "v": "JYsK8Bqxl-s"
+      },
+      {
+       "id": "l92a37u5g",
+       "t": "Lecture-7+8",
+       "v": "BMG6Un9Y578"
+      },
+      {
+       "id": "liicg121t",
+       "t": "Lecture- 9+10+11",
+       "v": "85SUG5OFizo"
+      },
+      {
+       "id": "l1y973cma",
+       "t": "Lecture- 9+10+11 [2]",
+       "v": "W-xH4-lW11A"
+      },
+      {
+       "id": "l514c7wgg",
+       "t": "Lecture- 12+13",
+       "v": "IBguLhr_AYE"
+      },
+      {
+       "id": "l8yuii72u",
+       "t": "Lecture- 12+13 [2]",
+       "v": "Mu_U0aRTTXQ"
+      },
+      {
+       "id": "lwv770260",
+       "t": "Lecture- 14",
+       "v": "rL4diCLw5zw"
+      }
+     ]
+    }
+   ]
+  },
+  "two": {
+   "subjects": [
+    {
+     "id": "s0egp5o3d",
+     "name": "Bangla Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lnrfq1a0v",
+       "t": "Lesson 01",
+       "v": "aFyEu7vJYnI"
+      },
+      {
+       "id": "lzqzfcvmn",
+       "t": "Lesson 02",
+       "v": "Vq3R2gE9Iq0"
+      },
+      {
+       "id": "lb8woh46h",
+       "t": "Lesson 03",
+       "v": "znssVfnHUMY"
+      },
+      {
+       "id": "lfplkbbaz",
+       "t": "Lesson 04",
+       "v": "d3mAflMFJ6s"
+      },
+      {
+       "id": "lvak7v23c",
+       "t": "Lesson 05",
+       "v": "Hc-ZY-ZJ244"
+      },
+      {
+       "id": "lbb3awn0i",
+       "t": "Lesson 06",
+       "v": "GP1TCkUww-s"
+      },
+      {
+       "id": "l3d0huou8",
+       "t": "Lesson 07",
+       "v": "SvrFhBedVvA"
+      },
+      {
+       "id": "lzjtaw4la",
+       "t": "Lesson 08",
+       "v": "VeQobKIGzeM"
+      },
+      {
+       "id": "llop1z1da",
+       "t": "Lesson 09",
+       "v": "I9vqNnOVNbs"
+      },
+      {
+       "id": "lp5ikev3x",
+       "t": "Lesson 10",
+       "v": "ufZcTaQSGwA"
+      },
+      {
+       "id": "lpbr3ndav",
+       "t": "Lesson 11",
+       "v": "BXDsyNH1KvU"
+      },
+      {
+       "id": "lupu1ontg",
+       "t": "Lesson 12",
+       "v": "mqPiUhA3ITY"
+      }
+     ]
+    },
+    {
+     "id": "s0pvfbizd",
+     "name": "English Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lj8ysvlpl",
+       "t": "Lesson 01",
+       "v": "cjLXhNNgFVY"
+      },
+      {
+       "id": "l1ethvhkt",
+       "t": "Lesson 02",
+       "v": "MeSZRJrxReA"
+      },
+      {
+       "id": "lhwps39bq",
+       "t": "Lesson 03",
+       "v": "o-TIVPwg03Q"
+      },
+      {
+       "id": "lgkzpsdhc",
+       "t": "Lesson 04",
+       "v": "09Iojek5bqU"
+      },
+      {
+       "id": "l79mqve80",
+       "t": "Lesson 05",
+       "v": "BkJ2xqr6MEA"
+      },
+      {
+       "id": "lhnw89yry",
+       "t": "Lesson 06",
+       "v": "g2UeNvKJcQA"
+      },
+      {
+       "id": "lnoj3oomd",
+       "t": "Lesson 07",
+       "v": "zeoCkgEhen8"
+      },
+      {
+       "id": "l0va6cj7y",
+       "t": "Lesson 08",
+       "v": "o2GlXjvEoWI"
+      },
+      {
+       "id": "lv4pzz4uo",
+       "t": "Lesson 09",
+       "v": "T85u-LI7yN8"
+      },
+      {
+       "id": "l0rmd75wc",
+       "t": "Lesson 10",
+       "v": "fiHCG2K7vCM"
+      },
+      {
+       "id": "ltp4ietk5",
+       "t": "Lesson 11",
+       "v": "aPtA_ZpbClA"
+      },
+      {
+       "id": "lp306wxph",
+       "t": "Lesson 12",
+       "v": "H6UshRrp5vI"
+      },
+      {
+       "id": "la4ywfnb0",
+       "t": "Lesson 13",
+       "v": "ccVLv6oPVX4"
+      },
+      {
+       "id": "l32nqt8tf",
+       "t": "Lesson 14",
+       "v": "86n39EQf9eQ"
+      },
+      {
+       "id": "lu7aue7uc",
+       "t": "Lesson 15",
+       "v": "orvtjrow_DI"
+      }
+     ]
+    },
+    {
+     "id": "s1nktpshf",
+     "name": "Math Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lg0z11jvp",
+       "t": "Lesson 01",
+       "v": "SHehmSkbM_U"
+      },
+      {
+       "id": "lqvh07vww",
+       "t": "Lesson 02",
+       "v": "aY64AYEU1uQ"
+      },
+      {
+       "id": "ljynf616b",
+       "t": "Lesson 03",
+       "v": "LVzDr6C4Fr0"
+      },
+      {
+       "id": "leafzxj21",
+       "t": "Lesson 04",
+       "v": "yPC5TcO5xsI"
+      },
+      {
+       "id": "lrcfde0lo",
+       "t": "Lesson 05",
+       "v": "P98ujwj71Hw"
+      },
+      {
+       "id": "lzgawlnra",
+       "t": "Lesson 06",
+       "v": "EVR5Qiek5Xs"
+      },
+      {
+       "id": "l6d671zg4",
+       "t": "Lesson 07",
+       "v": "SgGlzsLA7Gg"
+      },
+      {
+       "id": "lb9v3wq6w",
+       "t": "Lesson 08",
+       "v": "YivxRzEth1k"
+      },
+      {
+       "id": "luav3s5vx",
+       "t": "Lesson 09",
+       "v": "fkLkgEm88f0"
+      },
+      {
+       "id": "ldiqfunoj",
+       "t": "Lesson 10",
+       "v": "pVyRF6bGH9w"
+      },
+      {
+       "id": "lrgflkzjs",
+       "t": "Lesson 11",
+       "v": "gzfl-_0VpRc"
+      },
+      {
+       "id": "lurshk7j8",
+       "t": "Lesson 12",
+       "v": "U9vGY5Hbb9o"
+      },
+      {
+       "id": "lj5wvopxc",
+       "t": "Lesson 13",
+       "v": "Su32tdXJtH0"
+      },
+      {
+       "id": "l64jwf9g7",
+       "t": "Lesson 14",
+       "v": "ZuiumxqmP9w"
+      },
+      {
+       "id": "ls3n20a3f",
+       "t": "Lesson 15",
+       "v": "yF4JJWYaY1U"
+      },
+      {
+       "id": "l6x3xjaw4",
+       "t": "Lesson 16",
+       "v": "HqV8I6telJk"
+      },
+      {
+       "id": "llke07o6n",
+       "t": "Lesson 17",
+       "v": "Ylyj83vP6gI"
+      },
+      {
+       "id": "lv1y5dgos",
+       "t": "Lesson 18",
+       "v": "j3X84BiPmIE"
+      },
+      {
+       "id": "lnckitbiu",
+       "t": "Lesson 19",
+       "v": "yGjmaIqeC1M"
+      },
+      {
+       "id": "lxxbd406f",
+       "t": "Lesson 20",
+       "v": "5noAcbtq3PU"
+      }
+     ]
+    },
+    {
+     "id": "sle2lgclx",
+     "name": "Bangladesh Affairs Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "ln3kvhxwu",
+       "t": "Lesson 01",
+       "v": "iVMes9sD87g"
+      },
+      {
+       "id": "lp4ew9dp6",
+       "t": "Lesson 02",
+       "v": "20l2XIl4cZM"
+      },
+      {
+       "id": "lr4n8wifi",
+       "t": "Lesson 03",
+       "v": "R-vun7nhQ4g"
+      },
+      {
+       "id": "lm0hgmy9i",
+       "t": "Lesson 04",
+       "v": "deqAq9PuOxc"
+      },
+      {
+       "id": "lblm2gr42",
+       "t": "Lesson 05",
+       "v": "1NDgjT15UQc"
+      },
+      {
+       "id": "lbza8mlts",
+       "t": "Lesson 06",
+       "v": "n1DhVWAQNGI"
+      }
+     ]
+    },
+    {
+     "id": "sh2ii3unk",
+     "name": "International Affairs Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lb8nlfb8c",
+       "t": "Lesson 01",
+       "v": "EbtbPtfppyw"
+      },
+      {
+       "id": "lrdnekuq4",
+       "t": "Lesson 02",
+       "v": "mwR2Kpsc8Ac"
+      },
+      {
+       "id": "l2siskh42",
+       "t": "Lesson 03",
+       "v": "-oa0pbjeVqo"
+      },
+      {
+       "id": "lrl7t45tx",
+       "t": "Lesson 04",
+       "v": "MbWpDCqCqSk"
+      },
+      {
+       "id": "l57paugkt",
+       "t": "Lesson 05",
+       "v": "YM69tRyUsRs"
+      }
+     ]
+    },
+    {
+     "id": "snaqmix8j",
+     "name": "Daily Science Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lkyf5pahe",
+       "t": "Lesson 01",
+       "v": "F0OJfIwLxpA"
+      }
+     ]
+    },
+    {
+     "id": "sdinmaepl",
+     "name": "ICT Class Record",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lo86jkdr1",
+       "t": "Lesson 01",
+       "v": "-ItlWrAtswE"
+      }
+     ]
+    }
+   ]
+  },
+  "three": {
+   "subjects": [
+    {
+     "id": "s0jjiibc3",
+     "name": "Bangla Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lgkr196pl",
+       "t": "Lecture 01",
+       "v": "IsRng38_jY8"
+      },
+      {
+       "id": "l5hw0td2f",
+       "t": "Lecture 02",
+       "v": "qvA6znQQZLU"
+      },
+      {
+       "id": "lo3qdafs2",
+       "t": "Lecture 03",
+       "v": "Ogy3ZsaD93Q"
+      },
+      {
+       "id": "lt0g2380n",
+       "t": "Lecture 04",
+       "v": "_yXToZl6kfM"
+      },
+      {
+       "id": "lgez2beh4",
+       "t": "Lecture 05",
+       "v": "-JCHgMjiPSI"
+      },
+      {
+       "id": "lm1vcxadr",
+       "t": "Lecture 06",
+       "v": "wl-0nq-rEIY"
+      },
+      {
+       "id": "lgqoek7gd",
+       "t": "Lecture 07",
+       "v": "B6cZEyM7VCE"
+      },
+      {
+       "id": "l1bykbz7x",
+       "t": "Lecture 08",
+       "v": "K1VrQSyorJE"
+      },
+      {
+       "id": "l82epxujr",
+       "t": "Lecture 09",
+       "v": "rytHt3rEqv0"
+      },
+      {
+       "id": "l5llgvfj0",
+       "t": "Lecture 10",
+       "v": "iDbLMUsp41E"
+      },
+      {
+       "id": "lbxnnmbvy",
+       "t": "Lecture 11",
+       "v": "QJcizT3Amf8"
+      },
+      {
+       "id": "la53hz18y",
+       "t": "Lecture 12",
+       "v": "iW8mS6jCcTM"
+      },
+      {
+       "id": "l9a6g1u0p",
+       "t": "Lecture 13",
+       "v": "Eh5RxqytXFU"
+      },
+      {
+       "id": "lcj93b580",
+       "t": "Lecture 14",
+       "v": "GEjOysUmwDU"
+      },
+      {
+       "id": "lyg638xcl",
+       "t": "Lecture 15",
+       "v": "ICJEKyyzGSg"
+      },
+      {
+       "id": "l4in7g7mp",
+       "t": "Lecture 16",
+       "v": "xKK8SbhA9Gk"
+      },
+      {
+       "id": "low9y2rhg",
+       "t": "Lecture 17",
+       "v": "qR6G_b5Ge4Q"
+      },
+      {
+       "id": "l8hjm4sq4",
+       "t": "Lecture 18",
+       "v": "yGZlKPeSO3w"
+      }
+     ]
+    },
+    {
+     "id": "s8hingenq",
+     "name": "English Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "le18v11xt",
+       "t": "Lecture 01",
+       "v": "96WtpZtQgGU"
+      },
+      {
+       "id": "ldjxeyf8f",
+       "t": "Lecture 02",
+       "v": "oSDLPpu2Tn4"
+      },
+      {
+       "id": "lm74nqgkv",
+       "t": "Lecture 03",
+       "v": "GHm34hxF60E"
+      },
+      {
+       "id": "l8raiuy9x",
+       "t": "Lecture 04",
+       "v": "bMruBwIVL8k"
+      },
+      {
+       "id": "lzumy7dqe",
+       "t": "Lecture 05",
+       "v": "m4yQNuYCHaU"
+      },
+      {
+       "id": "l8hvhimdz",
+       "t": "Lecture 06",
+       "v": "cEUS2lPmzHo"
+      },
+      {
+       "id": "lmxa8jj16",
+       "t": "Lecture 07",
+       "v": "JcNMX81FOsI"
+      },
+      {
+       "id": "lx2kxj3th",
+       "t": "Lecture 08",
+       "v": "NOm4K7Whixg"
+      },
+      {
+       "id": "lvvfz0lfs",
+       "t": "Lecture 09",
+       "v": "uzbOtgiOkjc"
+      },
+      {
+       "id": "ly3ajlxfw",
+       "t": "Lecture 10",
+       "v": "Dh8Y3KFbpzc"
+      },
+      {
+       "id": "lswp1f5od",
+       "t": "Lecture 11",
+       "v": "h6Wyp3BoKpY"
+      },
+      {
+       "id": "l4mmivw43",
+       "t": "Lecture 12",
+       "v": "T0PeRA-dZ2Q"
+      },
+      {
+       "id": "lffjgfj4p",
+       "t": "Lecture 13",
+       "v": "iq-o2sCeLEA"
+      },
+      {
+       "id": "llw6ank6d",
+       "t": "Lecture 14",
+       "v": "TjfP4VNUL70"
+      },
+      {
+       "id": "lw7s4xztt",
+       "t": "Lecture 15",
+       "v": "ARGK0vwIgYk"
+      },
+      {
+       "id": "lqpsezh9y",
+       "t": "Lecture 16",
+       "v": "PyiDa7fN05s"
+      },
+      {
+       "id": "l2tb2a7qv",
+       "t": "Lecture 17",
+       "v": "exMaJWMqetU"
+      },
+      {
+       "id": "luzsk1exp",
+       "t": "Lecture 18",
+       "v": "Il8YFLuLIpQ"
+      },
+      {
+       "id": "ljvy7dpn1",
+       "t": "Lecture 19",
+       "v": "nt-CvN_UHzk"
+      }
+     ]
+    },
+    {
+     "id": "s99cdusc9",
+     "name": "English Literature Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lgqucqe6h",
+       "t": "Lecture 01",
+       "v": "f0cL0Hg6KAI"
+      },
+      {
+       "id": "loi3xj6lq",
+       "t": "Lecture 02",
+       "v": "sAciip83uA4"
+      },
+      {
+       "id": "ltdrsoy6j",
+       "t": "Lecture 03",
+       "v": "Nmde1-9RbJ4"
+      },
+      {
+       "id": "lcja7hvqx",
+       "t": "Lecture 04",
+       "v": "MoRnB6cDHZc"
+      },
+      {
+       "id": "lok0tlhz5",
+       "t": "Lecture 05",
+       "v": "InVAkHvoN_o"
+      }
+     ]
+    },
+    {
+     "id": "svryl8ege",
+     "name": "Math Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "llwdqv3qj",
+       "t": "Lecture 01",
+       "v": "ixNrc-zdPTI"
+      },
+      {
+       "id": "l456rsnoe",
+       "t": "Lecture 02",
+       "v": "stVAskfZK9k"
+      },
+      {
+       "id": "lw92ldtqq",
+       "t": "Lecture 03",
+       "v": "cTsfkEhctZA"
+      },
+      {
+       "id": "lck8igtds",
+       "t": "Lecture 04",
+       "v": "gNrFAVARKp4"
+      },
+      {
+       "id": "lt8hnqtfa",
+       "t": "Lecture 05",
+       "v": "_kR1zoMtV4w"
+      },
+      {
+       "id": "lqese6lec",
+       "t": "Lecture 06",
+       "v": "ByGw4i_5HFY"
+      },
+      {
+       "id": "lukj73eif",
+       "t": "Lecture 07",
+       "v": "wAcwOeYqgeM"
+      },
+      {
+       "id": "lvznwjsm1",
+       "t": "Lecture 08",
+       "v": "mWg5dTDvC_w"
+      },
+      {
+       "id": "lse6orfuo",
+       "t": "Lecture 09",
+       "v": "aw6zavJelGs"
+      },
+      {
+       "id": "ll2s6zt28",
+       "t": "Lecture 10",
+       "v": "44a86vg3--w"
+      },
+      {
+       "id": "lf5mtncra",
+       "t": "Lecture 11",
+       "v": "oTqAglciyk4"
+      },
+      {
+       "id": "lp87gxxwt",
+       "t": "Lecture 12",
+       "v": "e8S0q1GH8Ho"
+      },
+      {
+       "id": "liuxara50",
+       "t": "Lecture 13",
+       "v": "kYck4s2O7uY"
+      },
+      {
+       "id": "lxqo5fxk9",
+       "t": "Lecture 14",
+       "v": "29734SpZegU"
+      },
+      {
+       "id": "l9vt0ra76",
+       "t": "Lecture 15",
+       "v": "6hWCkB5PRlk"
+      },
+      {
+       "id": "lue11vlox",
+       "t": "Lecture 16",
+       "v": "Jt1jjkPMW20"
+      },
+      {
+       "id": "l1wutnz84",
+       "t": "Lecture 17",
+       "v": "Nld3ks3RSug"
+      },
+      {
+       "id": "l4ghy09mi",
+       "t": "Lecture 18",
+       "v": "TcQ9lbtBFFg"
+      },
+      {
+       "id": "lpclrrm80",
+       "t": "Lecture 19",
+       "v": "PLU_eap9k3Q"
+      },
+      {
+       "id": "ltxhqvdu0",
+       "t": "Lecture 20",
+       "v": "0f5fhIM2y-U"
+      }
+     ]
+    },
+    {
+     "id": "s3g94xthu",
+     "name": "Bangladesh Affairs Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "llp08rru6",
+       "t": "Lesson 01",
+       "v": "uyUz9gdC17c"
+      },
+      {
+       "id": "l6vmgskra",
+       "t": "Lesson 02",
+       "v": "zNjYiz2yozI"
+      },
+      {
+       "id": "lxe11a5qy",
+       "t": "Lesson 03",
+       "v": "ren55Fn44cg"
+      },
+      {
+       "id": "l98ua3be8",
+       "t": "Lesson 04",
+       "v": "Zcxvy4PIWfc"
+      },
+      {
+       "id": "lvvd23nqp",
+       "t": "Lesson 05",
+       "v": "WF3a_tLfXM8"
+      },
+      {
+       "id": "lfe5qx9ej",
+       "t": "Lesson 06",
+       "v": "wnhXlWhjDW4"
+      },
+      {
+       "id": "l5wldk84h",
+       "t": "Lesson 07",
+       "v": "VTxLIy9ymUE"
+      },
+      {
+       "id": "l642bi4rs",
+       "t": "Lesson 08",
+       "v": "XrTPborQ4R0"
+      },
+      {
+       "id": "l96nde37f",
+       "t": "Lesson 09",
+       "v": "iuwv0QQVsiM"
+      },
+      {
+       "id": "lj3upswnp",
+       "t": "Lesson 10",
+       "v": "XvhNH9Viygo"
+      },
+      {
+       "id": "l6gko2hfv",
+       "t": "Lesson 11",
+       "v": "FeNLTuX2i84"
+      },
+      {
+       "id": "loiywdivr",
+       "t": "Lesson 12",
+       "v": "tJPHHsrDp5o"
+      },
+      {
+       "id": "lf6ak5bf3",
+       "t": "Lesson 13",
+       "v": "0Dsg_7IFkNg"
+      },
+      {
+       "id": "lm1q9ljuy",
+       "t": "Lesson 14",
+       "v": "gN96z2v3bKk"
+      },
+      {
+       "id": "lirxmpyr4",
+       "t": "Lesson 15",
+       "v": "Azbd8Y8jYJw"
+      },
+      {
+       "id": "lzflw7zhf",
+       "t": "Lesson 16",
+       "v": "RWgRK1JvgyQ"
+      }
+     ]
+    },
+    {
+     "id": "sz0z3fyu5",
+     "name": "International Affairs Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "liew0q5ip",
+       "t": "Lesson 01",
+       "v": "7NMqFs-AaW0"
+      },
+      {
+       "id": "l2ptgjiew",
+       "t": "Lesson 02",
+       "v": "weBGQ71fGfQ"
+      },
+      {
+       "id": "l4hcdgu5b",
+       "t": "Lesson 03",
+       "v": "iYq3-N4kyZc"
+      },
+      {
+       "id": "lhdjmo0rm",
+       "t": "Lesson 04",
+       "v": "HjErkVjxyxw"
+      },
+      {
+       "id": "lojr0y88z",
+       "t": "Lesson 05",
+       "v": "p0CpfDu85ss"
+      },
+      {
+       "id": "lajldom86",
+       "t": "Lesson 06",
+       "v": "oc9yHOvWTms"
+      },
+      {
+       "id": "l1vua1yhv",
+       "t": "Lesson 07",
+       "v": "rw7I5Pz_bTg"
+      },
+      {
+       "id": "l1rcw84gd",
+       "t": "Lesson 08",
+       "v": "hnr8pXAHxAw",
+       "off": true
+      },
+      {
+       "id": "lxmdcjxr9",
+       "t": "Lesson 09",
+       "v": "Q43-wjKHH4g",
+       "off": true
+      },
+      {
+       "id": "lfsn1395a",
+       "t": "Lesson 10",
+       "v": "n_YYPKrhVLE",
+       "off": true
+      },
+      {
+       "id": "ls9gjajdu",
+       "t": "Lesson 11",
+       "v": "EQd0gD0oFm0"
+      },
+      {
+       "id": "lt70ylg3w",
+       "t": "Lesson 12",
+       "v": "Wwaa1A1rZRw"
+      },
+      {
+       "id": "lzjxytxlk",
+       "t": "Lesson 13",
+       "v": "QkRocOzJq1A"
+      },
+      {
+       "id": "lkylcmr9k",
+       "t": "Lesson 14",
+       "v": "PRz24cRQ1sQ"
+      },
+      {
+       "id": "l3bqpoouu",
+       "t": "Lesson 15",
+       "v": "56NXMQ2A-WU"
+      }
+     ]
+    },
+    {
+     "id": "saillpqlq",
+     "name": "Daily Science Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lfoeh4v52",
+       "t": "Lesson 01",
+       "v": "Ufj3UhKnaZI"
+      },
+      {
+       "id": "l5zq9h48e",
+       "t": "Lesson 02",
+       "v": "jHmdLLjEeWI"
+      },
+      {
+       "id": "lu0fmnb02",
+       "t": "Lesson 03",
+       "v": "aNRo46YZChQ"
+      },
+      {
+       "id": "l2vkd3jem",
+       "t": "Lesson 04",
+       "v": "s6Krpwm7qSw"
+      },
+      {
+       "id": "lltyi19uc",
+       "t": "Lesson 05",
+       "v": "uqIFNRyjzHo",
+       "off": true
+      },
+      {
+       "id": "lddkjd129",
+       "t": "Lesson 06",
+       "v": "Nf-lfhdsg9A",
+       "off": true
+      },
+      {
+       "id": "lo3g6r2gs",
+       "t": "Lesson 07",
+       "v": "LTQQ-Vys_io",
+       "off": true
+      },
+      {
+       "id": "lowjv0p32",
+       "t": "Lesson 08",
+       "v": "s-bHBkY7hd4",
+       "off": true
+      },
+      {
+       "id": "lglfmhhwj",
+       "t": "Lesson 09",
+       "v": "I_lz-6bBf_g",
+       "off": true
+      },
+      {
+       "id": "l1e9civ49",
+       "t": "Lesson 10",
+       "v": "1k0lrd7OLC0",
+       "off": true
+      },
+      {
+       "id": "l8qr1lw4u",
+       "t": "Lesson 11",
+       "v": "-6iXBRFCJdc"
+      }
+     ]
+    },
+    {
+     "id": "s6bjf0f8a",
+     "name": "Mental Ability Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lycyrnel2",
+       "t": "Lesson 01",
+       "v": "Cu6GaGmT9w0"
+      },
+      {
+       "id": "l6dixqr01",
+       "t": "Lesson 02",
+       "v": "75EicTOz4R8"
+      },
+      {
+       "id": "lrr07dydo",
+       "t": "Lesson 03",
+       "v": "9uDFuRRNvsQ"
+      },
+      {
+       "id": "lxolawq7i",
+       "t": "Lesson 04",
+       "v": "Y0KCHbjFfAY"
+      },
+      {
+       "id": "lzetkvexe",
+       "t": "Lesson 05",
+       "v": "9zE-FZvxht4"
+      },
+      {
+       "id": "llmw90inc",
+       "t": "Lesson 06",
+       "v": "7eEB4VtNb7Q"
+      }
+     ]
+    },
+    {
+     "id": "sqke2z319",
+     "name": "ICT Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "l1c7nkli9",
+       "t": "Lesson 01",
+       "v": "Z5LoO2fINnU"
+      },
+      {
+       "id": "lqh2xtxue",
+       "t": "Lesson 02",
+       "v": "8PVwiW0VmQY"
+      },
+      {
+       "id": "le3hoqo47",
+       "t": "Lesson 03",
+       "v": "VwYx0YP5Dq4"
+      },
+      {
+       "id": "lhaizgeu8",
+       "t": "Lesson 04",
+       "v": "ji80M5U7Cv8"
+      },
+      {
+       "id": "lep25bqcu",
+       "t": "Lesson 05",
+       "v": "wec0mnqx-6s"
+      }
+     ]
+    },
+    {
+     "id": "smndtw2ph",
+     "name": "Ethics Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lh1qzmqdl",
+       "t": "Lesson 01",
+       "v": "KkC1yJDnO1E"
+      },
+      {
+       "id": "lbwgrpkrz",
+       "t": "Lesson 02",
+       "v": "XXhCxgp4TL4"
+      }
+     ]
+    },
+    {
+     "id": "s5xd9am1z",
+     "name": "Geography Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lj7mz32zu",
+       "t": "Lesson 01",
+       "v": "yuzbMrVM5xk"
+      },
+      {
+       "id": "lylc5p3nc",
+       "t": "Lesson 02",
+       "v": "at605w5yb2Q"
+      },
+      {
+       "id": "lqog747p6",
+       "t": "Lesson 03",
+       "v": "ZjVe-iT0gs4"
+      },
+      {
+       "id": "laqk0bdrj",
+       "t": "Lesson 04",
+       "v": "mnREiS6AvmI"
+      }
+     ]
+    }
+   ]
+  },
+  "freehand": {
+   "subjects": [
+    {
+     "id": "s8kvs1bll",
+     "name": "Phase 01: Basic Section",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "ll02zio66",
+       "t": "Orientation",
+       "v": "nq9Ns2EHmJk"
+      },
+      {
+       "id": "lhz9gguey",
+       "t": "01 Syntax 3",
+       "v": "g6KDhtW_i8E"
+      },
+      {
+       "id": "lv4iyu69i",
+       "t": "02 Syntax 3",
+       "v": "CmW1ODWsrpc"
+      },
+      {
+       "id": "lwyy4uych",
+       "t": "03 Syntax 3",
+       "v": "zURP_7ikf2I"
+      },
+      {
+       "id": "ll1mluch5",
+       "t": "04 Present Tense",
+       "v": "L9yszM7DmpY"
+      },
+      {
+       "id": "lr5chqmz1",
+       "t": "05 Sense of Past Tense",
+       "v": "0mkwUOI2nLw"
+      },
+      {
+       "id": "lmeu8bv9s",
+       "t": "06 Sense Future Tense",
+       "v": "CuXIUSNXPpg"
+      },
+      {
+       "id": "ljiz2yt42",
+       "t": "07 Passive Structure",
+       "v": "WT76vW-kCwM"
+      }
+     ]
+    },
+    {
+     "id": "s3c8buz9a",
+     "name": "Phase 02: Intermediate Section",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lbqa6erd1",
+       "t": "08 Pronoun",
+       "v": "7CTNr2vj6WA"
+      },
+      {
+       "id": "lq3qkyxqi",
+       "t": "09 Infinitive",
+       "v": "cBQ5FIcRj3w"
+      },
+      {
+       "id": "ljfnrxz4b",
+       "t": "10 Verb+ing",
+       "v": "Vd0DOOPq6x4"
+      },
+      {
+       "id": "l38fog6sj",
+       "t": "11 Art of Articles",
+       "v": "Hw-5PPQdadk"
+      }
+     ]
+    },
+    {
+     "id": "sgmhi7mtd",
+     "name": "Phase 03: Enlightening Section (Article Writers Tools)",
+     "pdf": "",
+     "lessons": []
+    },
+    {
+     "id": "sl71d65cb",
+     "name": "Phase 04: Pragmatic Section",
+     "pdf": "",
+     "lessons": []
+    },
+    {
+     "id": "ssbmjou4t",
+     "name": "Phase 05: Bonus Sessions",
+     "pdf": "",
+     "lessons": []
+    }
+   ]
+  },
+  "DailyStar": {
+   "subjects": [
+    {
+     "id": "s8nuly9ta",
+     "name": "Phase 01: Reading, Sentence Analysis",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lzajea830",
+       "t": "Lesson 01",
+       "v": "iotb892fI_E"
+      },
+      {
+       "id": "lhnks5ur8",
+       "t": "Lesson 02",
+       "v": "fbuuojGuSC8"
+      },
+      {
+       "id": "lijyiohjq",
+       "t": "Lesson 03",
+       "v": "2d3hVo8ptOg"
+      },
+      {
+       "id": "l4hbeyjq5",
+       "t": "Lesson 04",
+       "v": "TC5TGI2GcuM"
+      },
+      {
+       "id": "l1s6a7yi1",
+       "t": "Lesson 05",
+       "v": "GhmQ87mibmU"
+      },
+      {
+       "id": "lp03fmm5m",
+       "t": "Lesson 06",
+       "v": "7qRvbfoteYY"
+      },
+      {
+       "id": "ls2fqa081",
+       "t": "Lesson 07",
+       "v": "C_svQFyqr3U"
+      },
+      {
+       "id": "l1vzeqih0",
+       "t": "Lesson 08",
+       "v": "YYenfWmeRCE"
+      },
+      {
+       "id": "laibawdm8",
+       "t": "Lesson 09",
+       "v": "o_tmqaBS3tI"
+      },
+      {
+       "id": "luhxfo0pu",
+       "t": "Lesson 10",
+       "v": "Dhm0rt3ECng"
+      }
+     ]
+    },
+    {
+     "id": "s8ip9kx09",
+     "name": "Phase 02: Applied Grammar & Writing Aesthetics",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lp3wex34k",
+       "t": "Lesson 11",
+       "v": "tLj_Eh458So"
+      },
+      {
+       "id": "l2g4l5ysa",
+       "t": "Lesson 12",
+       "v": "7MPCd2egXnk"
+      },
+      {
+       "id": "lppt0mm6s",
+       "t": "Lesson 13",
+       "v": "EZQBoGEKjS0"
+      },
+      {
+       "id": "ldz38mcwq",
+       "t": "Lesson 14",
+       "v": "Zih2CyLeAp4"
+      },
+      {
+       "id": "l59i2vk1l",
+       "t": "Lesson 15",
+       "v": "SXVN7yBh6MM"
+      },
+      {
+       "id": "lbtn6p2q8",
+       "t": "Lesson 16",
+       "v": "jl2_Wqf6sHc"
+      },
+      {
+       "id": "lr9bxcr6o",
+       "t": "Lesson 17",
+       "v": "zrKrAUvZn7g"
+      },
+      {
+       "id": "lhkk9i802",
+       "t": "Lesson 18",
+       "v": "3o1Hj9VbnG4"
+      },
+      {
+       "id": "lqnf3n1sd",
+       "t": "Lesson 19",
+       "v": "jzilheGRKBs"
+      },
+      {
+       "id": "l5h53ssoc",
+       "t": "Lesson 20",
+       "v": "1GqHIpf5F7c"
+      }
+     ]
+    },
+    {
+     "id": "sh5ij1gig",
+     "name": "Phase 03: Comprehensive Vocabulary, Phrase",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "l3fukxpmy",
+       "t": "Lesson 21",
+       "v": "QrZidTlFi_A"
+      },
+      {
+       "id": "lozchcmj1",
+       "t": "Lesson 22",
+       "v": "3r2fMo8LQIw"
+      },
+      {
+       "id": "lbi4l0xz6",
+       "t": "Lesson 23",
+       "v": "LJIit33Tpnk"
+      },
+      {
+       "id": "l7pmq7bel",
+       "t": "Lesson 24",
+       "v": "jHyzAiS7Jk0"
+      },
+      {
+       "id": "lqg1mu1o8",
+       "t": "Lesson 25",
+       "v": "mz0T3G0C-jA"
+      },
+      {
+       "id": "lrfgwku97",
+       "t": "Lesson 26",
+       "v": "RvLiZXr5aaU"
+      },
+      {
+       "id": "lj9laz5d2",
+       "t": "Lesson 27",
+       "v": "4cLn5vYZSh8"
+      },
+      {
+       "id": "l57xgy9eh",
+       "t": "Lesson 28",
+       "v": "K3m5--l3KPg"
+      },
+      {
+       "id": "lezrn2mt0",
+       "t": "Lesson 29",
+       "v": "kX84clLxODU"
+      },
+      {
+       "id": "lahfo5txc",
+       "t": "Lesson 30",
+       "v": "qQK4EG90_Q0"
+      }
+     ]
+    },
+    {
+     "id": "skw33msfz",
+     "name": "Phase 04: Reports, Analysis, Comprehension",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lmiqbb5k3",
+       "t": "Lesson 31",
+       "v": "vsAX9A2qG6U"
+      },
+      {
+       "id": "l0xsiw63c",
+       "t": "Lesson 32",
+       "v": "u6umSukMXY4"
+      },
+      {
+       "id": "lflt9t41i",
+       "t": "Lesson 33",
+       "v": "oP_zGUPznT4"
+      },
+      {
+       "id": "l5x4m7zy7",
+       "t": "Lesson 34",
+       "v": "oHZlCUB-CfI"
+      },
+      {
+       "id": "l3p8ljah7",
+       "t": "Lesson 35",
+       "v": "6eq0KBZd3jk"
+      },
+      {
+       "id": "lqmfm2x0y",
+       "t": "Lesson 36",
+       "v": "G8BJB615zlc"
+      },
+      {
+       "id": "l6fxz4yhn",
+       "t": "Lesson 37",
+       "v": "Eucqqn3HuuY"
+      },
+      {
+       "id": "lsy47tso9",
+       "t": "Lesson 38",
+       "v": "EPLI1Gr_lV4"
+      },
+      {
+       "id": "l5s5gayca",
+       "t": "Lesson 39",
+       "v": "KFEWkqm1JgY"
+      },
+      {
+       "id": "lc1s876iu",
+       "t": "Lesson 40",
+       "v": "r5vRn3qYQEE"
+      }
+     ]
+    }
+   ]
+  },
+  "four": {
+   "subjects": [
+    {
+     "id": "s7wv4zak6",
+     "name": "Bangla",
+     "pdf": "https://drive.google.com/drive/folders/1340JlZXf9pXdQybv9FN7TMNqLpoSRS_c?usp=drive_link",
+     "lessons": [
+      {
+       "id": "leoh9mrue",
+       "t": "Lesson 01",
+       "v": "T2bdL96mqfU"
+      },
+      {
+       "id": "lyue44x6m",
+       "t": "Lesson 02",
+       "v": "9tqLd_QZorE"
+      },
+      {
+       "id": "lnscy4nf4",
+       "t": "Lesson 03",
+       "v": "uexJo1HOhTQ"
+      },
+      {
+       "id": "loctrmw5a",
+       "t": "Lesson 04",
+       "v": "fKzF27JHrmI"
+      },
+      {
+       "id": "lbjsuqszc",
+       "t": "Lesson 05",
+       "v": "jLzeBxV5z8M"
+      },
+      {
+       "id": "ljnqwj5rb",
+       "t": "Lesson 06",
+       "v": "2GJ9-0Utmls"
+      },
+      {
+       "id": "lxd4qs7bg",
+       "t": "Lesson 07",
+       "v": "RHBHLOYOgqQ"
+      },
+      {
+       "id": "luuvrjhfw",
+       "t": "Lesson 08",
+       "v": "ziRkX1GreuQ"
+      },
+      {
+       "id": "lk4kzmvu8",
+       "t": "Lesson 09",
+       "v": "HOEB6P265no"
+      },
+      {
+       "id": "l392ph6no",
+       "t": "Lesson 10",
+       "v": "gN2YRVjWpdY"
+      },
+      {
+       "id": "lb6jekmjg",
+       "t": "Lesson 11",
+       "v": "m_t9-UNrCMI"
+      },
+      {
+       "id": "lfzgl5ia5",
+       "t": "Lesson 12",
+       "v": "o-EbOFS_iYk"
+      }
+     ]
+    },
+    {
+     "id": "s9t5vhe3a",
+     "name": "English",
+     "pdf": "https://drive.google.com/drive/folders/1b4FLeABVHgfIg7e4a2YbNeWLAdOqcBLO?usp=drive_link",
+     "lessons": [
+      {
+       "id": "l31jyfolm",
+       "t": "Lesson 01",
+       "v": "amxrMjIN21g"
+      },
+      {
+       "id": "lqprydjcp",
+       "t": "Lesson 02",
+       "v": "E4fuyCKRQNo"
+      },
+      {
+       "id": "l4263sell",
+       "t": "Lesson 03",
+       "v": "5h_t2SsQuBE"
+      },
+      {
+       "id": "lwh8b3vgt",
+       "t": "Lesson 04",
+       "v": "5l4h7H-U_R8"
+      },
+      {
+       "id": "lfozth9pc",
+       "t": "Lesson 05",
+       "v": "MPqOxBgggXc"
+      },
+      {
+       "id": "lzhfs9lmy",
+       "t": "Lesson 06",
+       "v": "jRsFCS4O2Pk"
+      },
+      {
+       "id": "lqgsa9buj",
+       "t": "Lesson 07",
+       "v": "vH_DF00OTS4"
+      },
+      {
+       "id": "l135yn3c2",
+       "t": "Lesson 08",
+       "v": "dAWIV0F6WNU"
+      },
+      {
+       "id": "laaocnoip",
+       "t": "Lesson 09",
+       "v": "q3vI2Q1AdP4"
+      },
+      {
+       "id": "lwmzaqazk",
+       "t": "Lesson 10",
+       "v": "WaDJuc2_lsE"
+      },
+      {
+       "id": "lyjeecyp1",
+       "t": "Lesson 11",
+       "v": "hMBv7fUWg5g"
+      },
+      {
+       "id": "lkrgb4200",
+       "t": "Lesson 12",
+       "v": "UIDWWhAC2X0"
+      },
+      {
+       "id": "lf0onoawe",
+       "t": "Lesson 13",
+       "v": "KV1_kGTUbB8"
+      },
+      {
+       "id": "luxtldkd0",
+       "t": "Lesson 14",
+       "v": "GTRdQDU45cU"
+      },
+      {
+       "id": "l4y538l7r",
+       "t": "Lesson 15",
+       "v": "FAi-wzHK9aI"
+      }
+     ]
+    },
+    {
+     "id": "stsbt9yxe",
+     "name": "Math",
+     "pdf": "https://drive.google.com/drive/folders/1OgmCt3Rds-zSgkAXyTEMNpR9ZYEna8VI?usp=drive_link",
+     "lessons": [
+      {
+       "id": "lluju2n9h",
+       "t": "Lesson 01",
+       "v": "suNDx2Z20vg"
+      },
+      {
+       "id": "lm5v7j6lo",
+       "t": "Lesson 02",
+       "v": "BRTKLmsqFOs"
+      },
+      {
+       "id": "lygshyxrp",
+       "t": "Lesson 03",
+       "v": "HaYBS5YwIno"
+      },
+      {
+       "id": "lpkvu5ng0",
+       "t": "Lesson 04",
+       "v": "t0JP6PDsUa0"
+      },
+      {
+       "id": "l24rl6ul5",
+       "t": "Lesson 05",
+       "v": "3n4PGLKNpG8"
+      },
+      {
+       "id": "lfkm7qaqa",
+       "t": "Lesson 06",
+       "v": "nvAjShjUccc"
+      },
+      {
+       "id": "l9uyc5qdq",
+       "t": "Lesson 07",
+       "v": "IhzJnyAAmEI"
+      },
+      {
+       "id": "ldd4j9z1q",
+       "t": "Lesson 08",
+       "v": "LFR_nZxmar4"
+      },
+      {
+       "id": "ldcpv3g93",
+       "t": "Lesson 09",
+       "v": "-eqV71BtmBw"
+      },
+      {
+       "id": "ll7n2wpun",
+       "t": "Lesson 10",
+       "v": "Zf0EkDAaA8k"
+      },
+      {
+       "id": "lqh4p4cae",
+       "t": "Lesson 11",
+       "v": "ZQreMGySjy8"
+      },
+      {
+       "id": "leq02b0w7",
+       "t": "Lesson 12",
+       "v": "_J1ZMYt6bKo"
+      },
+      {
+       "id": "l6z7gilyu",
+       "t": "Lesson 13",
+       "v": "iCSDxxgmhpQ"
+      },
+      {
+       "id": "l92x5q9l2",
+       "t": "Lesson 14",
+       "v": "D-b_50LQqLM"
+      },
+      {
+       "id": "l9u5ob92z",
+       "t": "Lesson 15",
+       "v": "seMnCw_m16g"
+      },
+      {
+       "id": "lnqhc5ynl",
+       "t": "Lesson 16",
+       "v": "6TUwHfJK_H0"
+      },
+      {
+       "id": "lzb8a9p7e",
+       "t": "Lesson 17",
+       "v": "ypEBLT2h0Mk"
+      },
+      {
+       "id": "lu6dleru0",
+       "t": "Lesson 18",
+       "v": "ZN4fhPqmuoU"
+      }
+     ]
+    },
+    {
+     "id": "sd6hagz3t",
+     "name": "Bangladesh Affairs",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "ln37xo2zt",
+       "t": "Lesson 01",
+       "v": "flLnHP8j-sI"
+      },
+      {
+       "id": "lr4qbussx",
+       "t": "Lesson 02",
+       "v": "qJ_XHY9dGB0"
+      },
+      {
+       "id": "loijx1t6u",
+       "t": "Lesson 03",
+       "v": "GlwLbKMXxaw"
+      },
+      {
+       "id": "lhubeh9n9",
+       "t": "Lesson 04",
+       "v": "Cuu51jvbz4Q"
+      },
+      {
+       "id": "lw1q8wuqq",
+       "t": "Lesson 05",
+       "v": "MUOwzD-ykcc"
+      }
+     ]
+    },
+    {
+     "id": "scy83b04t",
+     "name": "International Affairs",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "l86bnsswx",
+       "t": "Lesson 01",
+       "v": "4r0qvXy1Jpg"
+      },
+      {
+       "id": "ly7l1ktb3",
+       "t": "Lesson 02",
+       "v": "igTFUBmtvrY"
+      },
+      {
+       "id": "l3pmjhuhd",
+       "t": "Lesson 03",
+       "v": "F3zy_HE9kuQ"
+      },
+      {
+       "id": "lu8qym6r3",
+       "t": "Lesson 04",
+       "v": "TuirngI83sE"
+      }
+     ]
+    },
+    {
+     "id": "s1jlkld5g",
+     "name": "Daily Science",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lbjb5kbol",
+       "t": "Lesson 01",
+       "v": "cIZoJ4RpQ7I"
+      },
+      {
+       "id": "l1aq30ry7",
+       "t": "Lesson 02",
+       "v": "QZJf21HajSE"
+      },
+      {
+       "id": "lhm1npsyu",
+       "t": "Lesson 03",
+       "v": "Dz9KG0O_kNM"
+      }
+     ]
+    },
+    {
+     "id": "sgrxu9v5p",
+     "name": "ICT",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "l97ex9m1h",
+       "t": "Lesson 01",
+       "v": "HBjxbszukCw"
+      },
+      {
+       "id": "lk5czdrx8",
+       "t": "Lesson 02",
+       "v": "M-hzJQOtzHQ"
+      }
+     ]
+    }
+   ]
+  },
+  "five": {
+   "subjects": [
+    {
+     "id": "sm73xt7lm",
+     "name": "Bangla Recorded Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lay895bww",
+       "t": "Lecture--1",
+       "v": "_hD7Iq3hW8k"
+      }
+     ]
+    },
+    {
+     "id": "sho2mlyp0",
+     "name": "English Recorded Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lin6w12uv",
+       "t": "Lecture 01",
+       "v": "ZokV6ogX2-8"
+      }
+     ]
+    },
+    {
+     "id": "sxv7qm5kz",
+     "name": "Math Recorded Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lp91tj9tx",
+       "t": "Lecture--1",
+       "v": "SSZahYqwFS4"
+      }
+     ]
+    },
+    {
+     "id": "s1581pu3l",
+     "name": "General Knowledge Recorded Class",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lm8564vdk",
+       "t": "Lecture--1",
+       "v": "uFjEBG2aLoM"
+      }
+     ]
+    }
+   ]
+  },
+  "six": {
+   "subjects": [
+    {
+     "id": "si2i2g1m9",
+     "name": "Bangla",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lq0st3rla",
+       "t": "Lesson 01",
+       "v": "bews5T6FbAw",
+       "off": true
+      },
+      {
+       "id": "lhagj5y8p",
+       "t": "Lesson 02",
+       "v": "bews5T6FbAw",
+       "off": true
+      },
+      {
+       "id": "lrkllz7z9",
+       "t": "Lesson 03",
+       "v": "bews5T6FbAw",
+       "off": true
+      },
+      {
+       "id": "l46ookh87",
+       "t": "Lesson 04",
+       "v": "bews5T6FbAw",
+       "off": true
+      },
+      {
+       "id": "lbdasn24z",
+       "t": "Lesson 05",
+       "v": "bews5T6FbAw",
+       "off": true
+      }
+     ]
+    },
+    {
+     "id": "s1avtn8q1",
+     "name": "English",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "llrumume3",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "lniwa3lxh",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "lhg8j4ujc",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "ll8ipti6y",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "l73v6iypc",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    },
+    {
+     "id": "szmohzxfp",
+     "name": "Math",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lcuusf9s7",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "ls4tvigt3",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "lj2mm2cqr",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "llfrvcn1d",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "lmhsix3b4",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    },
+    {
+     "id": "shpjvy808",
+     "name": "General Knowledge",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lu8iieqcc",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "lhbujr6oe",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "l50960iww",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "ltu7tqqsf",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "llh8yxrat",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    },
+    {
+     "id": "sogdv1ctd",
+     "name": "Bangladesh Affairs",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lhtpcb062",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "leu7rsvd3",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "l1n8l55nk",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "lii79ba15",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "l52gf686z",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    },
+    {
+     "id": "snn8j6dhn",
+     "name": "International Affairs",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "len6vh03e",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "ltf760vew",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "l50i7nk1z",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "l3an6xaj0",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "l4gonj51g",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    },
+    {
+     "id": "secxz3ggr",
+     "name": "Daily Science",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "lvyltou48",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "l7lcnw0h9",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "lbhelkaom",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "l5h55qi7n",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "l8vzl3yx8",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    },
+    {
+     "id": "s4n4djjzy",
+     "name": "Information and Communication Technology",
+     "pdf": "",
+     "lessons": [
+      {
+       "id": "ldzvt8oan",
+       "t": "Lesson 01",
+       "v": "l2vB4qovRoE"
+      },
+      {
+       "id": "lloyi0xa7",
+       "t": "Lesson 02",
+       "v": "zAs2Uq5pYvg"
+      },
+      {
+       "id": "lwd7p562b",
+       "t": "Lesson 03",
+       "v": "mKnFLXJwmu4"
+      },
+      {
+       "id": "l6ip5m527",
+       "t": "Lesson 04",
+       "v": "vVD9Owj31sU"
+      },
+      {
+       "id": "lkvi1j1iz",
+       "t": "Lesson 05",
+       "v": "Dofx24iTXiw"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

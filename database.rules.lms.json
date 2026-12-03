@@ -1,0 +1,40 @@
+{
+  "lms": {
+    "courses": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'"
+    },
+    "settings": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'"
+    },
+    "content": {
+      ".read": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'",
+      ".write": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'",
+      "$cid": {
+        ".read": "auth != null && auth.token.email_verified == true && root.child('lms/users/' + auth.token.email.toLowerCase().replace('.', ',') + '/courses/' + $cid).val() == true && root.child('lms/users/' + auth.token.email.toLowerCase().replace('.', ',') + '/blocked').val() != true && (root.child('lms/users/' + auth.token.email.toLowerCase().replace('.', ',') + '/exp').val() == 0 || !root.child('lms/users/' + auth.token.email.toLowerCase().replace('.', ',') + '/exp').exists() || root.child('lms/users/' + auth.token.email.toLowerCase().replace('.', ',') + '/exp').val() > now)"
+      }
+    },
+    "users": {
+      ".read": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'",
+      ".write": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'",
+      "$ekey": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.token.email.toLowerCase().replace('.', ',') == $ekey"
+      }
+    },
+    "profiles": {
+      ".read": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['email', 'seen'])"
+      }
+    },
+    "progress": {
+      ".read": "auth != null && auth.token.email.toLowerCase() == 'ADMIN_EMAIL_HERE'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
+  }
+}

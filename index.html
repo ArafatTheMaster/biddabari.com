@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Premium Classroom</title>
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="প্রিমিয়াম অনলাইন ক্লাসরুম">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Classroom">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c;--bg2:#0d0f16;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --tx:#f4f4f6;--mu:#9a9cab;--mu2:#6b6e7e;
+  --gold:#f2c35b;--gold2:#e09b2d;--gold-g:linear-gradient(135deg,#ffe08a 0%,#f2c35b 40%,#d98a1e 100%);
+  --vio:#8b7cf6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+  --r:20px;--r2:14px;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+  --font:'Hind Siliguri','Outfit',system-ui,sans-serif;--disp:'Outfit','Hind Siliguri',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font-family:var(--font);font-size:15px;line-height:1.55}
+body{min-height:100vh;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(242,195,91,.10),transparent 60%),
+             radial-gradient(700px 500px at -10% 20%,rgba(139,124,246,.10),transparent 60%),
+             radial-gradient(600px 400px at 50% 110%,rgba(242,195,91,.05),transparent 60%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:var(--gold);text-decoration:none}
+.hide{display:none!important}
+.mu{color:var(--mu)}.mu2{color:var(--mu2)}
+.disp{font-family:var(--disp)}
+.gold-t{background:var(--gold-g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- buttons & inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s,filter .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold-g);color:#1a1205;box-shadow:0 8px 24px -8px rgba(242,195,91,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:var(--card2);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+.btn-bad{background:rgba(248,113,113,.12);color:var(--bad);border:1px solid rgba(248,113,113,.25)}
+.btn-sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;pointer-events:none}
+.ibtn{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-size:.95rem;flex:none}
+.ibtn:hover{background:rgba(255,255,255,.1)}
+.ibtn.bad{color:var(--bad)}
+.inp{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:11px 14px;color:var(--tx);font:inherit;outline:none;transition:border .2s,box-shadow .2s}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,195,91,.15)}
+textarea.inp{min-height:90px;resize:vertical}
+label.fl{display:block;font-size:.82rem;color:var(--mu);margin:12px 0 6px;font-weight:500}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;margin-bottom:6px}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.sw{position:relative;width:46px;height:26px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#2a2c38;border-radius:20px;transition:.2s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--gold2)}
+.sw input:checked+span::after{transform:translateX(20px)}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:30px;font-size:.75rem;font-weight:600;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.chip.ok{color:var(--ok);background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25)}
+.chip.warn{color:var(--warn);background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.25)}
+.chip.bad{color:var(--bad);background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.25)}
+.chip.gold{color:#1a1205;background:var(--gold-g);border:0}
+.chip.vio{color:#c4bcff;background:rgba(139,124,246,.12);border-color:rgba(139,124,246,.3)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);display:inline-block}
+.dot.off{background:var(--mu2);box-shadow:none}
+
+/* ---------- screens ---------- */
+.screen{position:relative;z-index:1}
+#boot{position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:var(--bg)}
+.logo{width:72px;height:72px;border-radius:22px;background:var(--gold-g);display:grid;place-items:center;font-size:34px;box-shadow:0 20px 50px -15px rgba(242,195,91,.6),inset 0 1px 0 rgba(255,255,255,.5);color:#1a1205}
+.spin{width:22px;height:22px;border:2.5px solid rgba(255,255,255,.15);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;display:inline-block;vertical-align:middle}
+.spin.sm{width:16px;height:16px;border-width:2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:400px;text-align:center;padding:40px 28px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);backdrop-filter:blur(20px)}
+.login-card .logo{margin:0 auto 22px}
+.login-card h1{font-family:var(--disp);font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;border-radius:14px;background:#fff;color:#1f1f1f;font-weight:600;font-size:1rem;margin-top:28px;transition:transform .15s}
+.gbtn:active{transform:scale(.98)}
+.gbtn svg{width:20px;height:20px}
+.feat{display:flex;justify-content:center;gap:18px;margin-top:26px;font-size:.8rem;color:var(--mu)}
+#lmsg{color:var(--bad);font-size:.88rem;margin-top:14px;min-height:1.2em}
+
+/* ---------- app shell ---------- */
+.top{position:sticky;top:0;z-index:20;padding:calc(10px + var(--safe-t)) 16px 10px;background:rgba(7,8,12,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.05rem;min-width:0}
+.brand .logo{width:36px;height:36px;border-radius:11px;font-size:18px;box-shadow:none}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnav{display:flex;gap:4px;margin-left:auto}
+.tnav button{padding:8px 14px;border-radius:10px;color:var(--mu);font-weight:600;font-size:.9rem}
+.tnav button.on{color:var(--tx);background:var(--card2)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3b3f55,#23263a);display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none;border:1px solid var(--line2);font-size:.9rem}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.lg{width:72px;height:72px;font-size:1.6rem}
+.offbadge{font-size:.72rem;padding:3px 9px;border-radius:20px;background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.25)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px calc(100px + var(--safe-b));position:relative;z-index:1}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;padding:8px 10px calc(8px + var(--safe-b));background:rgba(10,11,16,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.bnav-in{display:flex;justify-content:space-around;max-width:520px;margin:0 auto}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:12px;color:var(--mu2);font-size:.72rem;font-weight:600;min-width:64px}
+.bnav button i{font-style:normal;font-size:1.25rem;line-height:1.2;filter:grayscale(1) opacity(.7)}
+.bnav button.on{color:var(--gold)}
+.bnav button.on i{filter:none}
+@media(max-width:820px){.tnav{display:none}.bnav{display:block}#tav{margin-left:auto}}
+
+.notice{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:var(--r2);background:linear-gradient(90deg,rgba(242,195,91,.12),rgba(242,195,91,.03));border:1px solid rgba(242,195,91,.22);margin-bottom:18px;font-size:.92rem;white-space:pre-wrap}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 14px}
+.sec-h h2{font-family:var(--disp);font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:24px;background:linear-gradient(135deg,rgba(242,195,91,.14),rgba(139,124,246,.10) 60%,rgba(255,255,255,.02));border:1px solid var(--line2)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,195,91,.28),transparent 70%);pointer-events:none}
+.hero h1{font-family:var(--disp);font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hero .row{position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;position:relative;z-index:1}
+.stat{padding:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--disp);font-size:1.4rem;font-weight:700}
+.stat span{font-size:.78rem;color:var(--mu)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cc{position:relative;overflow:hidden;cursor:pointer;border-radius:var(--r);padding:18px;background:linear-gradient(160deg,hsla(var(--h),70%,60%,.14),rgba(255,255,255,.02) 55%);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;min-height:178px}
+.cc:hover{transform:translateY(-3px);border-color:hsla(var(--h),70%,65%,.45);box-shadow:0 20px 40px -20px hsla(var(--h),70%,50%,.5)}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;background:hsla(var(--h),70%,60%,.18);border:1px solid hsla(var(--h),70%,65%,.3);flex:none}
+.cc h3{font-family:var(--disp);font-size:1.05rem;font-weight:700;margin:14px 0 4px;line-height:1.35}
+.cc .meta{font-size:.82rem;color:var(--mu)}
+.cc .foot{margin-top:auto;padding-top:14px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--gold-g);transition:width .5s}
+.cc.locked::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.15),rgba(7,8,12,.6));pointer-events:none}
+.lockb{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.lockb b{color:var(--bad);font-size:.88rem}
+.cont{display:flex;gap:14px;align-items:center;cursor:pointer}
+.cont .play{width:52px;height:52px;border-radius:16px;background:var(--gold-g);display:grid;place-items:center;color:#1a1205;font-size:1.2rem;flex:none;box-shadow:0 10px 24px -10px rgba(242,195,91,.6)}
+.search{position:relative}
+.search .inp{padding-left:42px;border-radius:14px;background:var(--card);border-color:var(--line)}
+.search::before{content:"⌕";position:absolute;left:15px;top:50%;transform:translateY(-52%);color:var(--mu);font-size:1.25rem}
+.res{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;margin-bottom:8px}
+.res:hover{background:var(--card2)}
+.empty{text-align:center;padding:40px 20px;color:var(--mu)}
+.empty .big{font-size:2.4rem;margin-bottom:8px}
+
+/* ---------- course page ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-weight:600;margin-bottom:14px;padding:6px 0}
+.back:hover{color:var(--tx)}
+.subj{border-radius:var(--r);background:var(--card);border:1px solid var(--line);margin-bottom:12px;overflow:hidden}
+.subj-h{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
+.subj-h .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;background:rgba(242,195,91,.12);color:var(--gold);flex:none}
+.subj-h .chev{transition:transform .3s;color:var(--mu)}
+.subj.open .chev{transform:rotate(180deg)}
+.subj-b{display:none;padding:0 18px 18px}
+.subj.open .subj-b{display:block;animation:fd .3s}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lb{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);text-align:left;transition:background .2s,border-color .2s}
+.lb:hover{background:rgba(242,195,91,.07);border-color:rgba(242,195,91,.3)}
+.lb .pi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--card2);font-size:.75rem;flex:none}
+.lb.done .pi{background:rgba(52,211,153,.15);color:var(--ok)}
+.lb .lt{flex:1;min-width:0;font-size:.9rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb.off{opacity:.45;pointer-events:none;filter:grayscale(1)}
+.lb.pdf{background:rgba(139,124,246,.1);border-color:rgba(139,124,246,.3)}
+.lb.pdf .pi{background:rgba(139,124,246,.2)}
+@media(max-width:560px){.lgrid{grid-template-columns:1fr 1fr}.lb{padding:9px;gap:7px}.lb .pi{width:22px;height:22px;border-radius:7px;font-size:.65rem}}
+.lb.done{border-color:rgba(52,211,153,.3)}
+
+/* ---------- player ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.show{opacity:1;pointer-events:auto}
+.pcard{width:100%;max-width:1100px;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 40px 100px -20px rgba(0,0,0,.9)}
+.pframe{position:relative;padding-top:56.25%;background:#000}
+.pframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pbar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0b0c11;flex-wrap:wrap}
+.pbar .tt{flex:1;min-width:150px}
+.pbar .tt b{display:block;font-size:.95rem;line-height:1.3}
+.pbar .tt span{font-size:.78rem;color:var(--mu)}
+
+/* ---------- dialog / sheet ---------- */
+.dlg{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.dlg.show{opacity:1;pointer-events:auto}
+.dlg-c{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#11131b;border:1px solid var(--line2);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + var(--safe-b));transform:translateY(30px);transition:transform .25s}
+.dlg.show .dlg-c{transform:none}
+@media(min-width:640px){.dlg{align-items:center}.dlg-c{border-radius:24px}}
+.dlg-c h3{font-family:var(--disp);font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.dlg-f{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:200;background:#1c1f2b;border:1px solid var(--line2);padding:11px 18px;border-radius:14px;font-size:.9rem;font-weight:500;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ---------- admin ---------- */
+.atabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.atabs::-webkit-scrollbar{display:none}
+.atabs button{padding:9px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.9rem;color:var(--mu);white-space:nowrap}
+.atabs button.on{background:var(--gold-g);color:#1a1205;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kpi{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.kpi b{display:block;font-family:var(--disp);font-size:1.7rem;font-weight:700;line-height:1.2}
+.kpi span{font-size:.8rem;color:var(--mu)}
+.kpi.g b{color:var(--gold)}.kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}
+.urow{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.urow .info{flex:1;min-width:0}
+.urow .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .info .e{font-size:.8rem;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.urow .acts{display:flex;gap:6px;flex:none}
+@media(max-width:560px){.urow{flex-wrap:wrap}.urow .acts{width:100%;justify-content:flex-end}}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.fchips button{padding:6px 12px;border-radius:20px;font-size:.82rem;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--mu)}
+.fchips button.on{color:var(--tx);border-color:var(--gold);background:rgba(242,195,91,.1)}
+.crow{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.lrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);margin-bottom:6px}
+.lrow .num{width:26px;text-align:center;color:var(--mu2);font-size:.8rem;flex:none}
+.lrow .lt{flex:1;min-width:0;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow code{font-size:.72rem;color:var(--mu);background:var(--card2);padding:2px 6px;border-radius:6px;flex:none;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.lrow.off .lt{opacity:.45;text-decoration:line-through}
+.lrow .ibtn{width:30px;height:30px;font-size:.8rem;border-radius:8px}
+@media(max-width:560px){.lrow code{display:none}}
+
+/* ---------- update / install ---------- */
+#up{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}
+.upc{max-width:360px;width:100%;text-align:center;background:#11131b;border:1px solid var(--line2);border-radius:26px;padding:30px 24px}
+.upc .ui{font-size:2.6rem;margin-bottom:8px}
+.upc h2{font-family:var(--disp);margin-bottom:6px}
+.ib{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(139,124,246,.16),rgba(139,124,246,.04));border:1px solid rgba(139,124,246,.3);margin-bottom:16px}
+.fadein{animation:fd .35s}
+</style>
+</head>
+<body>
+
+<!-- ============ BOOT ============ -->
+<div id="boot"><div style="text-align:center"><div class="logo" style="margin:0 auto 18px">🎓</div><span class="spin"></span></div></div>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="screen hide">
+  <div class="login-card fadein">
+    <div class="logo">🎓</div>
+    <h1 id="lname">Premium Classroom</h1>
+    <p class="mu" style="margin-top:6px">আপনার কোর্সে প্রবেশ করতে লগইন করুন</p>
+    <button class="gbtn" data-a="login">
+      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Google দিয়ে লগইন
+    </button>
+    <div id="lmsg"></div>
+    <div class="feat"><span>🎬 HD ক্লাস</span><span>📄 লেকচার শিট</span><span>📱 অ্যাপ</span></div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="screen hide">
+  <header class="top"><div class="top-in">
+    <div class="brand"><div class="logo">🎓</div><span id="bname">Premium Classroom</span></div>
+    <span id="offb" class="offbadge hide">অফলাইন</span>
+    <nav class="tnav" id="tnav"></nav>
+    <button class="av" id="tav" data-a="nav" data-v="profile"></button>
+  </div></header>
+  <main id="main"></main>
+  <nav class="bnav"><div class="bnav-in" id="bnav"></div></nav>
+</div>
+
+<!-- ============ PLAYER ============ -->
+<div class="modal" id="player">
+  <div class="pcard">
+    <div class="pframe" id="pframe"></div>
+    <div class="pbar">
+      <div class="tt"><b id="ptitle"></b><span id="psub"></span></div>
+      <button class="btn btn-ghost btn-sm" id="pprev" data-a="pnav" data-v="-1">‹ আগের</button>
+      <button class="btn btn-ghost btn-sm" id="pnext" data-a="pnav" data-v="1">পরের ›</button>
+      <button class="btn btn-bad btn-sm" data-a="pclose">✕ বন্ধ</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg" id="dlg"><div class="dlg-c" id="dlgc"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept=".json,application/json" class="hide">
+
+<script>
+/* =====================================================================
+   APP VERSION — নতুন আপডেট দিলে এই নম্বর বাড়িয়ে দিন (যেমন .01 → .02)
+   তাহলে সবার ফোনে "নতুন আপডেট" পপআপ আসবে।
+   ===================================================================== */
+const APP_VER='2026.12.03.01';
+
+/* ---------------- helpers ---------------- */
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=x=>Array.isArray(x)?x.filter(Boolean):Object.values(x||{});
+const nid=p=>(p||'')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ekey=m=>String(m||'').trim().toLowerCase().replace(/\./g,',');
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const fmtDate=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+const ago=t=>{if(!t)return 'কখনো না';const s=(Date.now()-t)/1000;if(s<150)return 'এখন অনলাইন';if(s<3600)return bn(Math.floor(s/60))+' মিনিট আগে';if(s<86400)return bn(Math.floor(s/3600))+' ঘণ্টা আগে';return bn(Math.floor(s/86400))+' দিন আগে'};
+const ytId=s=>{s=String(s||'').trim();const m=s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:''};
+const initials=n=>(String(n||'?').trim()[0]||'?').toUpperCase();
+const avatar=(name,photo)=>photo?`<img src="${e(photo)}" referrerpolicy="no-referrer" alt="">`:e(initials(name));
+const HUES=[42,262,160,200,330,20,280,95,0,225];
+const ICONS=['🎓','📘','🏆','✍️','📰','⭐','🚀','💎','📗','🧠'];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(x){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}},del(k){try{localStorage.removeItem(k)}catch(x){}}};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
+
+/* ---------------- state ---------------- */
+const S={
+  user:null,isAdmin:false,me:undefined,
+  courses:{},content:{},settings:{},progress:{},
+  users:{},profiles:{},allProgress:{},
+  view:'home',cid:null,openSub:null,q:'',
+  atab:'dash',ecid:null,uq:'',uf:'all',
+  live:false
+};
+
+/* ---------------- access logic ---------------- */
+function userStatus(u){if(!u)return 'pending';if(u.blocked)return 'blocked';if(u.exp&&u.exp<Date.now())return 'expired';return 'active'}
+function status(){if(S.isAdmin)return 'admin';return userStatus(S.me)}
+const ST_LABEL={admin:['👑 অ্যাডমিন','gold'],active:['● একটিভ','ok'],pending:['⏳ অনুমোদনের অপেক্ষায়','warn'],expired:['⌛ মেয়াদ শেষ','bad'],blocked:['⛔ ব্লকড','bad']};
+const stChip=s=>{const[l,c]=ST_LABEL[s]||['',''];return `<span class="chip ${c}">${l}</span>`};
+function hasAccess(cid){if(S.isAdmin)return true;return status()==='active'&&!!(S.me.courses&&S.me.courses[cid])}
+function courseList(){return Object.entries(S.courses||{}).map(([id,c])=>({id,...c})).sort((a,b)=>(a.order||0)-(b.order||0))}
+function subjectsOf(cid){return arr((S.content[cid]||{}).subjects).map(s=>({...s,lessons:arr(s.lessons)}))}
+function courseStats(cid){
+  const subs=subjectsOf(cid);let total=0,done=0;
+  subs.forEach(s=>s.lessons.forEach(l=>{if(l.off||!l.v)return;total++;if(S.progress[l.id])done++}));
+  const meta=(S.courses[cid]||{}).meta||{};
+  if(!S.content[cid])total=meta.total||0;
+  return {total,done,pct:total?Math.round(done*100/total):0,subs:S.content[cid]?subs.length:arr(meta.subs).length};
+}
+function courseLook(c,i){return {h:HUES[i%HUES.length],ico:c.icon||ICONS[i%ICONS.length]}}
+function findLesson(cid,lid){for(const s of subjectsOf(cid)){const i=s.lessons.findIndex(l=>l.id===lid);if(i>=0)return {s,l:s.lessons[i],i}}return null}
+
+/* ---------------- screens ---------------- */
+function show(id){['boot','login','app'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id))}
+function appName(){return (S.settings&&S.settings.appName)||'Premium Classroom'}
+
+/* ---------------- rendering ---------------- */
+function navItems(){
+  const it=[['home','🏠','হোম'],['progress','📊','অগ্রগতি'],['profile','👤','প্রোফাইল']];
+  if(S.isAdmin)it.splice(2,0,['admin','🛠️','অ্যাডমিন']);
+  return it;
+}
+function render(){
+  if(!S.user)return;
+  show('app');
+  document.title=appName();
+  $('#bname').textContent=appName();
+  $('#tav').innerHTML=avatar(S.user.name,S.user.photo);
+  $('#offb').classList.toggle('hide',navigator.onLine);
+  const v=S.view==='course'?'home':S.view;
+  const nav=navItems();
+  $('#bnav').innerHTML=nav.map(([k,i,l])=>`<button class="${v===k?'on':''}" data-a="nav" data-v="${k}"><i>${i}</i>${l}</button>`).join('');
+  $('#tnav').innerHTML=nav.filter(n=>n[0]!=='profile').map(([k,i,l])=>`<button class="${v===k?'on':''}" data-a="nav" data-v="${k}">${l}</button>`).join('');
+  let h='';
+  if(S.view==='course')h=vCourse();
+  else if(S.view==='admin'&&S.isAdmin)h=vAdmin();
+  else if(S.view==='progress')h=vProgress();
+  else if(S.view==='profile')h=vProfile();
+  else h=vHome();
+  $('#main').innerHTML=h;
+  const qi=$('#q');if(qi&&render.focusQ){qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length)}
+  const ui=$('#uq');if(ui&&render.focusU){ui.focus();ui.setSelectionRange(ui.value.length,ui.value.length)}
+  render.focusQ=render.focusU=false;
+}
+let rT=0;function rr(){cancelAnimationFrame(rT);rT=requestAnimationFrame(render)}
+
+function noticeBox(){const n=(S.settings||{}).notice;return n?`<div class="notice"><span>📢</span><div>${e(n)}</div></div>`:''}
+
+function courseCard(c,i){
+  const L=courseLook(c,i),st=courseStats(c.id),acc=hasAccess(c.id);
+  const badge=c.badge?`<span class="chip vio">${e(c.badge)}</span>`:'';
+  if(!acc)return `<div class="cc locked" style="--h:${L.h}" data-a="unlock" data-id="${e(c.id)}">
+    <div class="row" style="justify-content:space-between"><div class="ico">${e(L.ico)}</div>${badge}</div>
+    <h3>${e(c.title)}</h3><div class="meta">${bn(st.subs)} টি বিষয় • ${bn(st.total)} টি ক্লাস${c.price?` • <b style="color:var(--gold)">${e(c.price)}</b>`:''}</div>
+    <div class="foot lockb"><b>🔒 লকড</b><span class="btn btn-gold btn-sm">আনলক করুন</span></div></div>`;
+  return `<div class="cc" style="--h:${L.h}" data-a="open" data-id="${e(c.id)}">
+    <div class="row" style="justify-content:space-between"><div class="ico">${e(L.ico)}</div>${badge||(st.pct===100?'<span class="chip ok">✓ সম্পন্ন</span>':'')}</div>
+    <h3>${e(c.title)}</h3><div class="meta">${bn(st.subs)} টি বিষয় • ${bn(st.total)} টি ক্লাস</div>
+    <div class="foot"><div class="bar"><i style="width:${st.pct}%"></i></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px;font-size:.8rem"><span class="mu">${bn(st.done)}/${bn(st.total)} দেখা হয়েছে</span><b class="gold-t">${bn(st.pct)}%</b></div></div></div>`;
+}
+
+function installBox(){
+  if(isStandalone()||LS.get('lms_noinst',0)>Date.now())return '';
+  if(!DP&&!isIOS())return '';
+  return `<div class="ib"><span style="font-size:1.5rem">📲</span><div class="grow"><b>অ্যাপ হিসেবে ইনস্টল করুন</b><div class="mu" style="font-size:.82rem">${isIOS()?'Share ⬆️ চেপে “Add to Home Screen” দিন':'হোম স্ক্রিন থেকে এক ট্যাপে খুলুন'}</div></div>
+  ${DP?'<button class="btn btn-gold btn-sm" data-a="install">ইনস্টল</button>':''}<button class="ibtn" data-a="noinst" title="পরে">✕</button></div>`;
+}
+
+function vHome(){
+  const st=status(),cs=courseList();
+  const mine=cs.filter(c=>hasAccess(c.id)),locked=cs.filter(c=>!hasAccess(c.id));
+  const watched=Object.keys(S.progress||{}).length,totalMine=mine.reduce((a,c)=>a+courseStats(c.id).total,0);
+  const first=(S.user.name||'').split(' ')[0]||'বন্ধু';
+  let h=installBox()+noticeBox();
+  h+=`<div class="hero fadein"><div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><div class="mu" style="font-size:.9rem">স্বাগতম 👋</div><h1>${e(first)}</h1></div>${S.me===undefined&&!S.isAdmin?'<span class="spin sm"></span>':stChip(st)}</div>`;
+  if(st==='active'&&S.me.exp)h+=`<div class="mu row" style="margin-top:8px;font-size:.85rem">মেয়াদ: ${fmtDate(S.me.exp)} পর্যন্ত</div>`;
+  h+=`<div class="stats"><div class="stat"><b class="gold-t">${bn(mine.length)}</b><span>আনলকড কোর্স</span></div>
+    <div class="stat"><b>${bn(watched)}</b><span>ক্লাস দেখেছেন</span></div>
+    <div class="stat"><b>${bn(totalMine)}</b><span>মোট ক্লাস</span></div></div></div>`;
+
+  if(S.me!==undefined&&(st==='pending'||st==='expired'||st==='blocked')){
+    const msg={pending:'আপনার অ্যাকাউন্ট এখনো চালু হয়নি। নিচের ইমেইলটি অ্যাডমিনকে পাঠান, পেমেন্ট নিশ্চিত হলে কোর্স চালু করে দেওয়া হবে।',expired:'আপনার কোর্সের মেয়াদ শেষ হয়ে গেছে। নবায়ন করতে অ্যাডমিনের সাথে যোগাযোগ করুন।',blocked:'আপনার অ্যাকাউন্ট সাময়িকভাবে বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।'}[st];
+    h+=`<div class="card" style="margin-top:14px;border-color:rgba(251,191,36,.3)"><p>${msg}</p>
+      <div class="row" style="margin-top:12px"><code class="chip" style="font-size:.85rem;padding:7px 12px">${e(S.user.email)}</code>
+      <button class="btn btn-ghost btn-sm" data-a="copy" data-v="${e(S.user.email)}">📋 কপি</button>
+      <button class="btn btn-gold btn-sm" data-a="contact">💬 যোগাযোগ</button></div></div>`;
+  }
+
+  const last=LS.get('lms_last_'+S.user.email,null);
+  if(last&&hasAccess(last.cid)){const f=findLesson(last.cid,last.lid);if(f){
+    h+=`<div class="sec-h"><h2>দেখা চালিয়ে যান</h2></div><div class="card cont" data-a="play" data-c="${e(last.cid)}" data-l="${e(last.lid)}">
+      <div class="play">▶</div><div class="grow"><b style="display:block">${e(f.l.t)}</b><span class="mu" style="font-size:.85rem">${e(f.s.name)} • ${e((S.courses[last.cid]||{}).title||'')}</span></div><span class="mu">›</span></div>`}}
+
+  if(mine.length)h+=`<div class="search" style="margin-top:22px"><input class="inp" id="q" placeholder="যেকোনো ক্লাস খুঁজুন…" value="${e(S.q)}" autocomplete="off"></div>`;
+  if(S.q.trim()){
+    const q=S.q.trim().toLowerCase(),res=[];
+    mine.forEach(c=>subjectsOf(c.id).forEach(s=>s.lessons.forEach(l=>{if(!l.off&&((l.t||'').toLowerCase().includes(q)||(s.name||'').toLowerCase().includes(q)))res.push({c,s,l})})));
+    h+=`<div class="sec-h"><h2>ফলাফল</h2><span class="mu">${bn(res.length)} টি</span></div>`;
+    h+=res.length?res.slice(0,60).map(r=>`<div class="res" data-a="play" data-c="${e(r.c.id)}" data-l="${e(r.l.id)}"><span class="chip ${S.progress[r.l.id]?'ok':''}">${S.progress[r.l.id]?'✓':'▶'}</span><div class="grow"><b style="display:block;font-size:.92rem">${e(r.l.t)}</b><span class="mu" style="font-size:.8rem">${e(r.s.name)} • ${e(r.c.title)}</span></div></div>`).join(''):'<div class="empty"><div class="big">🔍</div>কিছু পাওয়া যায়নি</div>';
+    return h;
+  }
+  if(mine.length){h+=`<div class="sec-h"><h2>আমার কোর্স</h2><span class="mu">${bn(mine.length)} টি</span></div><div class="grid">${mine.map(c=>courseCard(c,cs.indexOf(c))).join('')}</div>`}
+  if(locked.length){h+=`<div class="sec-h"><h2>${mine.length?'আরও কোর্স':'সকল কোর্স'}</h2><span class="mu">${bn(locked.length)} টি</span></div><div class="grid">${locked.map(c=>courseCard(c,cs.indexOf(c))).join('')}</div>`}
+  if(!cs.length)h+=`<div class="empty" style="margin-top:20px">${S.live?'<div class="big">📚</div>এখনো কোনো কোর্স যোগ করা হয়নি':'<span class="spin"></span>'}</div>`;
+  return h;
+}
+
+function vCourse(){
+  const c=S.courses[S.cid];
+  if(!c)return `<button class="back" data-a="nav" data-v="home">‹ ফিরে যান</button><div class="empty">কোর্স পাওয়া যায়নি</div>`;
+  const idx=courseList().findIndex(x=>x.id===S.cid),L=courseLook(c,idx),st=courseStats(S.cid);
+  let h=`<button class="back" data-a="nav" data-v="home">‹ সব কোর্স</button>
+  <div class="hero fadein" style="background:linear-gradient(135deg,hsla(${L.h},70%,60%,.18),rgba(255,255,255,.02))">
+    <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap"><div class="ico" style="--h:${L.h};width:54px;height:54px;font-size:1.6rem">${e(L.ico)}</div>
+    <div class="grow"><h1 style="font-size:1.35rem">${e(c.title)}</h1>${c.desc?`<p class="mu" style="margin-top:4px;font-size:.9rem">${e(c.desc)}</p>`:''}</div></div>
+    <div style="margin-top:16px;position:relative;z-index:1"><div class="bar"><i style="width:${st.pct}%"></i></div>
+    <div class="row" style="justify-content:space-between;margin-top:8px;font-size:.85rem"><span class="mu">${bn(st.subs)} টি বিষয় • ${bn(st.done)}/${bn(st.total)} ক্লাস দেখা</span><b class="gold-t">${bn(st.pct)}%</b></div></div></div>`;
+  if(!hasAccess(S.cid)){
+    h+=`<div class="card" style="margin-top:16px;text-align:center;padding:30px"><div style="font-size:2.4rem">🔒</div><h3 style="color:var(--bad);margin:6px 0">এই কোর্সটি লকড</h3><p class="mu">কোর্সটি কিনতে অ্যাডমিনের সাথে যোগাযোগ করুন।</p><button class="btn btn-gold" style="margin-top:14px" data-a="unlock" data-id="${e(S.cid)}">আনলক করুন</button></div>`;
+    return h;
+  }
+  if(!S.content[S.cid])return h+`<div class="empty"><span class="spin"></span></div>`;
+  const subs=subjectsOf(S.cid);
+  if(!subs.length)return h+`<div class="empty"><div class="big">📭</div>এই কোর্সে এখনো কোনো ক্লাস নেই</div>`;
+  const open=S.openSub==null?subs[0].id:S.openSub;
+  h+=`<div style="margin-top:18px">`;
+  subs.forEach((s,i)=>{
+    const live=s.lessons.filter(l=>!l.off&&l.v),done=live.filter(l=>S.progress[l.id]).length;
+    h+=`<div class="subj ${open===s.id?'open':''}"><div class="subj-h" data-a="sub" data-v="${e(s.id)}"><div class="n">${bn(i+1)}</div>
+      <div class="grow"><b>${e(s.name)}</b><div class="mu" style="font-size:.8rem">${bn(live.length)} টি ক্লাস${live.length?` • ${bn(done)} টি দেখা`:''}</div></div>
+      ${live.length&&done===live.length?'<span class="chip ok">✓</span>':''}<span class="chev">⌄</span></div>
+      <div class="subj-b"><div class="lgrid">`;
+    if(s.pdf&&s.pdf!=='#')h+=`<button class="lb pdf" data-a="link" data-v="${e(s.pdf)}"><span class="pi">📁</span><span class="lt">লেকচার শিট PDF</span></button>`;
+    s.lessons.forEach(l=>{
+      const d=!!S.progress[l.id];
+      h+=`<button class="lb ${d?'done':''} ${l.off||!l.v?'off':''}" data-a="play" data-c="${e(S.cid)}" data-l="${e(l.id)}"><span class="pi">${d?'✓':'▶'}</span><span class="lt">${e(l.t)}${l.off?' • শীঘ্রই':''}</span></button>`;
+    });
+    h+=`</div>${!s.lessons.length&&!s.pdf?'<div class="mu" style="font-size:.85rem">শীঘ্রই ক্লাস যোগ হবে</div>':''}</div></div>`;
+  });
+  return h+`</div>`;
+}
+
+function vProgress(){
+  const cs=courseList().filter(c=>hasAccess(c.id));
+  let h=`<div class="sec-h" style="margin-top:4px"><h2>আমার অগ্রগতি</h2></div>`;
+  if(!cs.length)return h+`<div class="empty"><div class="big">📊</div>কোনো কোর্স আনলক করা নেই</div>`;
+  h+=cs.map(c=>{const st=courseStats(c.id);return `<div class="card" style="margin-bottom:10px;cursor:pointer" data-a="open" data-id="${e(c.id)}"><div class="row" style="justify-content:space-between"><b class="grow">${e(c.title)}</b><b class="gold-t">${bn(st.pct)}%</b></div><div class="bar" style="margin-top:10px"><i style="width:${st.pct}%"></i></div><div class="mu" style="font-size:.8rem;margin-top:6px">${bn(st.done)} / ${bn(st.total)} টি ক্লাস</div></div>`}).join('');
+  const rec=Object.entries(S.progress||{}).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  if(rec.length){
+    h+=`<div class="sec-h"><h2>সম্প্রতি দেখা</h2></div>`;
+    rec.forEach(([lid,t])=>{for(const c of cs){const f=findLesson(c.id,lid);if(f){h+=`<div class="res" data-a="play" data-c="${e(c.id)}" data-l="${e(lid)}"><span class="chip ok">✓</span><div class="grow"><b style="display:block;font-size:.9rem">${e(f.l.t)}</b><span class="mu" style="font-size:.78rem">${e(f.s.name)} • ${e(c.title)} • ${ago(t)}</span></div></div>`;break}}});
+  }
+  return h;
+}
+
+function vProfile(){
+  const st=status(),m=S.me||{};
+  const myC=courseList().filter(c=>hasAccess(c.id));
+  let h=`<div class="card fadein" style="text-align:center;padding:28px 20px"><div class="av lg" style="margin:0 auto 12px">${avatar(S.user.name,S.user.photo)}</div>
+    <h2 class="disp">${e(S.user.name||'User')}</h2><div class="mu" style="font-size:.88rem">${e(S.user.email)}</div><div style="margin-top:10px">${stChip(st)}</div>
+    ${st==='active'?`<div class="mu" style="font-size:.85rem;margin-top:8px">মেয়াদ: ${m.exp?fmtDate(m.exp)+' পর্যন্ত':'আজীবন'}</div>`:''}</div>`;
+  if(myC.length)h+=`<div class="card" style="margin-top:12px"><b>আমার কোর্সসমূহ</b><div class="row" style="margin-top:10px;gap:6px">${myC.map(c=>`<span class="chip">${e(c.title)}</span>`).join('')}</div></div>`;
+  h+=`<div class="card" style="margin-top:12px;display:grid;gap:8px">`;
+  if(S.isAdmin)h+=`<button class="btn btn-gold btn-block" data-a="nav" data-v="admin">🛠️ অ্যাডমিন প্যানেল</button>`;
+  if(!isStandalone()&&(DP||isIOS()))h+=`<button class="btn btn-ghost btn-block" data-a="install">📲 অ্যাপ ইনস্টল করুন</button>`;
+  h+=`<button class="btn btn-ghost btn-block" data-a="contact">💬 অ্যাডমিনের সাথে যোগাযোগ</button>
+    <button class="btn btn-ghost btn-block" data-a="update" id="ub">🔄 আপডেট চেক করুন <span class="mu" style="font-size:.8rem">v${APP_VER}</span></button>
+    <button class="btn btn-bad btn-block" data-a="logout">⎋ লগআউট</button></div>`;
+  return h;
+}
+
+/* ---------------- ADMIN ---------------- */
+function profileByEmail(){const o={};Object.entries(S.profiles||{}).forEach(([uid,p])=>{if(p&&p.email)o[p.email.toLowerCase()]={uid,...p}});return o}
+function pendingList(){const pe=profileByEmail();return Object.values(pe).filter(p=>!S.users[ekey(p.email)]&&p.email!==S.user.email).sort((a,b)=>(b.seen||0)-(a.seen||0))}
+const isOnline=p=>p&&p.seen&&Date.now()-p.seen<150000;
+function vAdmin(){
+  const tabs=[['dash','📈 ড্যাশবোর্ড'],['users','👥 ইউজার'],['courses','📚 কোর্স'],['settings','⚙️ সেটিংস']];
+  let h=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 class="disp" style="font-size:1.4rem">অ্যাডমিন প্যানেল</h2><span class="chip ${S.live?'ok':'warn'}">${S.live?'● লাইভ':'সংযোগ হচ্ছে…'}</span></div>`;
+  h+=`<div class="atabs">${tabs.map(([k,l])=>`<button class="${S.atab===k?'on':''}" data-a="atab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(S.atab==='users')h+=aUsers();
+  else if(S.atab==='courses')h+=S.ecid?aEditor():aCourses();
+  else if(S.atab==='settings')h+=aSettings();
+  else h+=aDash();
+  return h;
+}
+function aDash(){
+  const us=Object.values(S.users||{}),pe=profileByEmail();
+  const cnt={active:0,expired:0,blocked:0};us.forEach(u=>cnt[userStatus(u)]++);
+  const online=Object.values(S.profiles||{}).filter(isOnline).length;
+  const cs=courseList();const lessons=cs.reduce((a,c)=>a+((c.meta||{}).total||0),0);
+  const soon=us.filter(u=>u.exp&&u.exp>Date.now()&&u.exp-Date.now()<7*864e5).length;
+  const pl=pendingList();
+  let h=`<div class="kpis">
+    <div class="kpi g"><b>${bn(us.length)}</b><span>মোট ইউজার</span></div>
+    <div class="kpi ok"><b>${bn(cnt.active)}</b><span>একটিভ</span></div>
+    <div class="kpi ok"><b>${bn(online)}</b><span>এখন অনলাইন</span></div>
+    <div class="kpi warn"><b>${bn(pl.length)}</b><span>অপেক্ষমাণ</span></div>
+    <div class="kpi bad"><b>${bn(cnt.expired)}</b><span>মেয়াদ শেষ</span></div>
+    <div class="kpi warn"><b>${bn(soon)}</b><span>৭ দিনে মেয়াদ শেষ</span></div>
+    <div class="kpi bad"><b>${bn(cnt.blocked)}</b><span>ব্লকড</span></div>
+    <div class="kpi"><b>${bn(cs.length)} / ${bn(lessons)}</b><span>কোর্স / ক্লাস</span></div></div>`;
+  if(!cs.length)h+=`<div class="notice" style="margin-top:16px"><span>💡</span><div>শুরু করতে <b>সেটিংস → কোর্স ইমপোর্ট</b> থেকে courses-import.json ফাইলটি দিন — আগের সব কোর্স ও ক্লাস চলে আসবে।</div></div>`;
+  if(pl.length){h+=`<div class="sec-h"><h2>⏳ অনুমোদনের অপেক্ষায়</h2></div>`+pl.slice(0,5).map(pendRow).join('')}
+  const recent=Object.values(pe).sort((a,b)=>(b.seen||0)-(a.seen||0)).slice(0,10);
+  h+=`<div class="sec-h"><h2>সাম্প্রতিক কার্যকলাপ</h2></div>`;
+  h+=recent.length?recent.map(p=>{const u=S.users[ekey(p.email)];const st=p.email===S.user.email?'admin':userStatus(u);const w=Object.keys(S.allProgress[p.uid]||{}).length;
+    return `<div class="urow"><div class="av">${avatar(p.name,p.photo)}</div><div class="info"><b>${e((u&&u.name)||p.name||p.email)}</b><div class="e">${e(p.email)}</div><div class="tags">${stChip(st)}<span class="chip"><span class="dot ${isOnline(p)?'':'off'}"></span>${ago(p.seen)}</span><span class="chip">▶ ${bn(w)} ক্লাস দেখেছে</span></div></div></div>`}).join(''):'<div class="empty">এখনো কেউ লগইন করেনি</div>';
+  return h;
+}
+function pendRow(p){return `<div class="urow"><div class="av">${avatar(p.name,p.photo)}</div><div class="info"><b>${e(p.name||'নাম নেই')}</b><div class="e">${e(p.email)}</div><div class="tags"><span class="chip warn">⏳ ${ago(p.seen)}</span></div></div><div class="acts"><button class="btn btn-gold btn-sm" data-a="uedit" data-new="${e(p.email)}" data-name="${e(p.name||'')}">✓ অনুমোদন</button></div></div>`}
+function aUsers(){
+  const pe=profileByEmail();
+  let list=Object.entries(S.users||{}).map(([k,u])=>({k,...u}));
+  const q=S.uq.trim().toLowerCase();
+  if(q)list=list.filter(u=>(u.name||'').toLowerCase().includes(q)||(u.email||'').includes(q)||(u.phone||'').includes(q)||(u.note||'').toLowerCase().includes(q));
+  const pl=pendingList();
+  if(S.uf!=='all'&&S.uf!=='pending')list=list.filter(u=>userStatus(u)===S.uf);
+  list.sort((a,b)=>(b.updated||b.added||0)-(a.updated||a.added||0));
+  const f=[['all','সব'],['active','একটিভ'],['expired','মেয়াদ শেষ'],['blocked','ব্লকড'],['pending',`অপেক্ষমাণ (${bn(pl.length)})`]];
+  let h=`<div class="row"><div class="search grow"><input class="inp" id="uq" placeholder="নাম, ইমেইল, ফোন দিয়ে খুঁজুন…" value="${e(S.uq)}" autocomplete="off"></div><button class="btn btn-gold" data-a="uedit">+ নতুন ইউজার</button></div>
+  <div class="fchips">${f.map(([k,l])=>`<button class="${S.uf===k?'on':''}" data-a="uf" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(S.uf==='pending')return h+(pl.length?pl.map(pendRow).join(''):'<div class="empty"><div class="big">✅</div>কেউ অপেক্ষায় নেই</div>');
+  if(!list.length)return h+`<div class="empty"><div class="big">👥</div>${q?'কাউকে পাওয়া যায়নি':'এখনো কোনো ইউজার নেই — “নতুন ইউজার” চাপুন'}</div>`;
+  h+=list.map(u=>{
+    const p=pe[(u.email||'').toLowerCase()],st=userStatus(u);
+    const cn=Object.keys(u.courses||{}).filter(c=>S.courses[c]).map(c=>S.courses[c].title);
+    const w=p?Object.keys(S.allProgress[p.uid]||{}).length:0;
+    return `<div class="urow"><div class="av">${avatar(u.name,p&&p.photo)}</div><div class="info"><b>${e(u.name||u.email)}</b><div class="e">${e(u.email)}${u.phone?' • '+e(u.phone):''}</div>
+      <div class="tags">${stChip(st)}<span class="chip">${u.exp?'⏰ '+fmtDate(u.exp):'♾️ আজীবন'}</span><span class="chip"><span class="dot ${isOnline(p)?'':'off'}"></span>${p?ago(p.seen):'লগইন করেনি'}</span>${w?`<span class="chip">▶ ${bn(w)}</span>`:''}</div>
+      <div class="tags">${cn.length?cn.map(t=>`<span class="chip vio">${e(t)}</span>`).join(''):'<span class="mu" style="font-size:.78rem">কোনো কোর্স দেওয়া নেই</span>'}</div>
+      ${u.note?`<div class="mu" style="font-size:.8rem;margin-top:4px">📝 ${e(u.note)}</div>`:''}</div>
+      <div class="acts"><button class="ibtn" title="${u.blocked?'আনব্লক':'ব্লক'}" data-a="ublock" data-k="${e(u.k)}">${u.blocked?'🔓':'⛔'}</button><button class="ibtn" title="এডিট" data-a="uedit" data-k="${e(u.k)}">✎</button><button class="ibtn bad" title="ডিলিট" data-a="udel" data-k="${e(u.k)}">🗑</button></div></div>`;
+  }).join('');
+  return h;
+}
+function aCourses(){
+  const cs=courseList();
+  let h=`<div class="row" style="justify-content:space-between"><p class="mu" style="font-size:.88rem">কোর্সে ক্লিক করে বিষয় ও ক্লাস এডিট করুন</p><button class="btn btn-gold" data-a="cedit">+ নতুন কোর্স</button></div><div style="margin-top:14px">`;
+  if(!cs.length)h+=`<div class="empty"><div class="big">📚</div>কোনো কোর্স নেই।<br>সেটিংস → “কোর্স ইমপোর্ট” থেকে আগের সব কোর্স এক ক্লিকে আনুন।</div>`;
+  cs.forEach((c,i)=>{const L=courseLook(c,i),m=c.meta||{};const users=Object.values(S.users||{}).filter(u=>u.courses&&u.courses[c.id]).length;
+    h+=`<div class="crow"><div class="ico" style="--h:${L.h}">${e(L.ico)}</div>
+    <div class="grow" style="cursor:pointer" data-a="ced" data-id="${e(c.id)}"><b style="display:block">${e(c.title)}</b><span class="mu" style="font-size:.8rem">${bn(arr(m.subs).length)} বিষয় • ${bn(m.total||0)} ক্লাস • ${bn(users)} জন ইউজার${c.price?' • '+e(c.price):''}</span></div>
+    <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ibtn" data-a="cmove" data-id="${e(c.id)}" data-v="-1" ${i===0?'disabled style="opacity:.3"':''}>↑</button><button class="ibtn" data-a="cmove" data-id="${e(c.id)}" data-v="1" ${i===cs.length-1?'disabled style="opacity:.3"':''}>↓</button><button class="ibtn" data-a="ced" data-id="${e(c.id)}">✎</button></div></div>`});
+  return h+`</div>`;
+}
+function aEditor(){
+  const c=S.courses[S.ecid];if(!c){S.ecid=null;return aCourses()}
+  const subs=subjectsOf(S.ecid);
+  let h=`<button class="back" data-a="ced" data-id="">‹ সব কোর্স</button>
+  <div class="card" style="margin-bottom:14px"><div class="row"><div class="grow"><h3 class="disp" style="font-size:1.15rem">${e(c.title)}</h3><div class="mu" style="font-size:.82rem">${c.desc?e(c.desc)+' • ':''}${c.price?'মূল্য: '+e(c.price)+' • ':''}ID: ${e(S.ecid)}</div></div>
+  <button class="btn btn-ghost btn-sm" data-a="cedit" data-id="${e(S.ecid)}">✎ কোর্স তথ্য</button><button class="btn btn-bad btn-sm" data-a="cdel" data-id="${e(S.ecid)}">🗑 ডিলিট</button></div></div>`;
+  subs.forEach((s,si)=>{
+    h+=`<div class="card" style="margin-bottom:12px"><div class="row" style="flex-wrap:nowrap"><div class="subj-h" style="padding:0;cursor:default;flex:1;min-width:0"><div class="n">${bn(si+1)}</div><div class="grow"><b>${e(s.name)}</b><div class="mu" style="font-size:.78rem">${bn(s.lessons.length)} টি ক্লাস${s.pdf?' • 📁 PDF আছে':''}</div></div></div>
+      <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ibtn" data-a="smove" data-s="${si}" data-v="-1">↑</button><button class="ibtn" data-a="smove" data-s="${si}" data-v="1">↓</button><button class="ibtn" data-a="sedit" data-s="${si}">✎</button><button class="ibtn bad" data-a="sdel" data-s="${si}">🗑</button></div></div>
+      <div style="margin-top:12px">`;
+    s.lessons.forEach((l,li)=>{h+=`<div class="lrow ${l.off?'off':''}"><span class="num">${bn(li+1)}</span><span class="lt" title="${e(l.t)}">${e(l.t)}</span><code>${e(l.v)}</code>
+      <button class="ibtn" title="${l.off?'চালু করুন':'বন্ধ (শীঘ্রই) করুন'}" data-a="loff" data-s="${si}" data-l="${li}">${l.off?'🚫':'👁'}</button><button class="ibtn" data-a="lmove" data-s="${si}" data-l="${li}" data-v="-1">↑</button><button class="ibtn" data-a="lmove" data-s="${si}" data-l="${li}" data-v="1">↓</button><button class="ibtn" data-a="ledit" data-s="${si}" data-l="${li}">✎</button><button class="ibtn bad" data-a="ldel" data-s="${si}" data-l="${li}">🗑</button></div>`});
+    h+=`</div><div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" data-a="ledit" data-s="${si}">+ ক্লাস যোগ</button><button class="btn btn-ghost btn-sm" data-a="lbulk" data-s="${si}">⚡ একসাথে অনেক</button></div></div>`;
+  });
+  h+=`<button class="btn btn-gold btn-block" data-a="sedit">+ নতুন বিষয় (Subject)</button>`;
+  return h;
+}
+function aSettings(){
+  const s=S.settings||{};
+  return `<div class="card"><h3 class="disp">সাধারণ সেটিংস</h3>
+    <label class="fl">অ্যাপের নাম</label><input class="inp" id="s_appName" value="${e(s.appName||'')}" placeholder="Premium Classroom">
+    <label class="fl">নোটিশ (সবার হোমে দেখাবে, খালি রাখলে লুকানো)</label><textarea class="inp" id="s_notice" placeholder="যেমন: আজ রাত ৯টায় লাইভ ক্লাস">${e(s.notice||'')}</textarea>
+    <label class="fl">WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)</label><input class="inp" id="s_wa" value="${e(s.wa||'')}" placeholder="8801XXXXXXXXX">
+    <label class="fl">পেমেন্ট / যোগাযোগের তথ্য (লকড কোর্সে ক্লিক করলে দেখাবে)</label><textarea class="inp" id="s_contact" placeholder="বিকাশ/নগদ: 01XXXXXXXXX (Personal)&#10;টাকা পাঠিয়ে আপনার ইমেইলসহ মেসেজ দিন">${e(s.contact||'')}</textarea>
+    <div class="dlg-f"><button class="btn btn-gold" data-a="ssave">💾 সেভ করুন</button></div></div>
+  <div class="card" style="margin-top:12px"><h3 class="disp">ব্যাকআপ ও ইমপোর্ট</h3>
+    <p class="mu" style="font-size:.85rem;margin-top:4px">প্রথমবার: সাথে দেওয়া <b>courses-import.json</b> ফাইলটি ইমপোর্ট করুন, আগের সব কোর্স ও ক্লাস চলে আসবে। পরে এখান থেকে ফুল ব্যাকআপ নিয়ে রাখতে পারবেন।</p>
+    <div class="row" style="margin-top:12px"><button class="btn btn-ghost" data-a="import">📥 কোর্স ইমপোর্ট / রিস্টোর</button><button class="btn btn-ghost" data-a="export">📤 ফুল ব্যাকআপ ডাউনলোড</button></div></div>
+  <div class="card" style="margin-top:12px"><h3 class="disp">অ্যাপ</h3><p class="mu" style="font-size:.85rem;margin-top:4px">বর্তমান ভার্সন: v${APP_VER}</p></div>`;
+}
+
+/* ---------------- dialogs ---------------- */
+let DLG=null;
+function openDlg(html,onSubmit){
+  $('#dlgc').innerHTML=html;$('#dlg').classList.add('show');DLG=onSubmit||null;
+  const f=$('#dlgc').querySelector('input:not([type=checkbox]),textarea');if(f&&window.innerWidth>640)setTimeout(()=>f.focus(),60);
+}
+function closeDlg(){$('#dlg').classList.remove('show');DLG=null;if(ask.cancel){const c=ask.cancel;ask.cancel=null;c()}}
+function ask(title,text,okLabel,danger){return new Promise(res=>{
+  openDlg(`<h3>${e(title)}</h3><p class="mu" style="margin-top:6px">${text}</p><div class="dlg-f"><button class="btn btn-ghost" data-a="dlgx">বাতিল</button><button class="btn ${danger?'btn-bad':'btn-gold'}" data-a="dlgok">${e(okLabel||'ঠিক আছে')}</button></div>`,()=>{ask.cancel=null;res(true);return true});
+  ask.cancel=()=>res(false);
+})}
+function form(title,fields,onSave,sub){
+  const fh=fields.map(f=>{
+    const id='f_'+f.k;
+    if(f.type==='checks')return `<label class="fl">${e(f.label)}</label>${f.options.length?f.options.map(o=>`<label class="chk"><input type="checkbox" name="${id}" value="${e(o.v)}" ${f.value&&f.value[o.v]?'checked':''}><span>${e(o.l)}</span></label>`).join(''):'<div class="mu">কোনো কোর্স নেই</div>'}`;
+    if(f.type==='toggle')return `<label class="chk" style="margin-top:12px"><span class="grow">${e(f.label)}</span><span class="sw"><input type="checkbox" id="${id}" ${f.value?'checked':''}><span></span></span></label>`;
+    if(f.type==='textarea')return `<label class="fl">${e(f.label)}</label><textarea class="inp" id="${id}" placeholder="${e(f.ph||'')}" ${f.rows?`style="min-height:${f.rows*24}px"`:''}>${e(f.value||'')}</textarea>`;
+    return `<label class="fl">${e(f.label)}</label><input class="inp" id="${id}" type="${f.type||'text'}" value="${e(f.value||'')}" placeholder="${e(f.ph||'')}">${f.hint?`<div class="mu2" style="font-size:.76rem;margin-top:4px">${f.hint}</div>`:''}`;
+  }).join('');
+  openDlg(`<h3>${e(title)}</h3>${sub?`<p class="mu" style="font-size:.85rem">${sub}</p>`:''}<form id="dform" onsubmit="return false">${fh}</form><div class="dlg-f"><button class="btn btn-ghost" data-a="dlgx">বাতিল</button><button class="btn btn-gold" data-a="dlgok">সেভ করুন</button></div>`,()=>{
+    const v={};fields.forEach(f=>{const id='f_'+f.k;
+      if(f.type==='checks'){v[f.k]={};document.querySelectorAll(`[name="${id}"]:checked`).forEach(x=>v[f.k][x.value]=true)}
+      else if(f.type==='toggle')v[f.k]=$('#'+id).checked;
+      else v[f.k]=$('#'+id).value.trim()});
+    return onSave(v);
+  });
+}
+function contactDlg(cid){
+  const s=S.settings||{},c=cid&&S.courses[cid];
+  const msg=encodeURIComponent(`আসসালামু আলাইকুম, আমি ${c?'“'+c.title+'” কোর্সটি':'কোর্স'} কিনতে চাই।\nআমার ইমেইল: ${S.user.email}`);
+  openDlg(`<div style="text-align:center"><div style="font-size:2.4rem">${c?'🔒':'💬'}</div><h3>${c?e(c.title):'যোগাযোগ'}</h3>${c&&c.price?`<div class="gold-t disp" style="font-size:1.6rem;font-weight:800">${e(c.price)}</div>`:''}</div>
+    ${c?`<p class="mu" style="text-align:center;margin-top:6px">এই কোর্সটি আনলক করতে পেমেন্ট করুন</p>`:''}
+    ${s.contact?`<div class="notice" style="margin-top:14px">${e(s.contact)}</div>`:''}
+    <div class="card" style="margin-top:10px;padding:12px"><div class="mu" style="font-size:.8rem">আপনার লগইন ইমেইল (পেমেন্টের সাথে এটা পাঠান)</div><div class="row" style="margin-top:6px"><b class="grow" style="word-break:break-all">${e(S.user.email)}</b><button class="btn btn-ghost btn-sm" data-a="copy" data-v="${e(S.user.email)}">📋 কপি</button></div></div>
+    <div class="dlg-f" style="flex-direction:column">${s.wa?`<a class="btn btn-gold btn-block" href="https://wa.me/${e(String(s.wa).replace(/\D/g,''))}?text=${msg}" target="_blank" rel="noopener">WhatsApp এ মেসেজ দিন</a>`:''}<button class="btn btn-ghost btn-block" data-a="dlgx">বন্ধ করুন</button></div>`);
+}
+
+/* ---------------- player ---------------- */
+let PL=null;
+function openPlayer(cid,lid){
+  if(!hasAccess(cid)){contactDlg(cid);return}
+  const f=findLesson(cid,lid);if(!f||f.l.off||!f.l.v)return;
+  PL={cid,lid,s:f.s};
+  $('#pframe').innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(f.l.v)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('#ptitle').textContent=f.l.t;$('#psub').textContent=f.s.name+' • '+((S.courses[cid]||{}).title||'');
+  const live=f.s.lessons.filter(l=>!l.off&&l.v),k=live.findIndex(l=>l.id===lid);
+  $('#pprev').disabled=k<=0;$('#pnext').disabled=k>=live.length-1;
+  $('#player').classList.add('show');document.body.style.overflow='hidden';
+  LS.set('lms_last_'+S.user.email,{cid,lid});
+  if(!S.progress[lid]){S.progress[lid]=Date.now();saveCache();window.FB&&FB.progress(lid,S.progress[lid]).catch(()=>{})}
+  if(history.state!=='player')history.pushState('player','');
+}
+function closePlayer(fromPop){$('#player').classList.remove('show');$('#pframe').innerHTML='';document.body.style.overflow='';PL=null;rr();if(!fromPop&&history.state==='player')history.back()}
+window.addEventListener('popstate',()=>{if(PL)closePlayer(true);else if($('#dlg').classList.contains('show'))closeDlg()});
+
+/* ---------------- admin actions ---------------- */
+async function fbDo(p,okMsg){try{if(!window.FB)throw new Error('অফলাইন');await p;if(okMsg)toast(okMsg);return true}catch(x){toast('ত্রুটি: '+(x.code||x.message||x));return false}}
+function saveCourse(cid,subs){
+  subs=clone(subs).map(s=>({id:s.id||nid('s'),name:s.name||'',pdf:s.pdf||'',lessons:arr(s.lessons).map(l=>{const o={id:l.id||nid('l'),t:l.t||'',v:l.v||''};if(l.off)o.off=true;return o})}));
+  const meta={subs:subs.map(s=>({n:s.name,c:s.lessons.filter(l=>!l.off).length}))};meta.total=meta.subs.reduce((a,x)=>a+x.c,0);
+  S.content[cid]={subjects:subs};if(S.courses[cid])S.courses[cid].meta=meta;rr();
+  return fbDo(FB.update({['content/'+cid]:{subjects:subs},['courses/'+cid+'/meta']:meta}));
+}
+function editUser(k,newEmail,newName){
+  const u=k?S.users[k]:null;
+  const opts=courseList().map(c=>({v:c.id,l:c.title}));
+  form(u?'ইউজার এডিট':'নতুন ইউজার',[
+    {k:'email',label:'Gmail ঠিকানা *',type:'email',value:u?u.email:(newEmail||''),ph:'student@gmail.com',hint:'এই Gmail দিয়েই স্টুডেন্ট লগইন করবে'},
+    {k:'name',label:'নাম',value:u?u.name:(newName||'')},
+    {k:'phone',label:'ফোন নম্বর',value:u&&u.phone,ph:'01XXXXXXXXX'},
+    {k:'courses',label:'কোন কোন কোর্স দেখতে পারবে',type:'checks',options:opts,value:u?u.courses:{}},
+    {k:'exp',label:'মেয়াদ শেষের তারিখ (খালি = আজীবন)',type:'date',value:u&&u.exp?new Date(u.exp+6*36e5).toISOString().slice(0,10):''},
+    {k:'note',label:'নোট (শুধু আপনি দেখবেন)',type:'textarea',value:u&&u.note,ph:'যেমন: বিকাশে ৫০০ টাকা দিয়েছে, TrxID…',rows:2},
+    {k:'blocked',label:'⛔ ব্লক করুন',type:'toggle',value:u&&u.blocked}
+  ],async v=>{
+    const email=v.email.toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast('সঠিক ইমেইল দিন');return false}
+    const nk=ekey(email);
+    if(nk!==k&&S.users[nk]){toast('এই ইমেইল আগেই আছে');return false}
+    const rec={email,name:v.name,phone:v.phone,note:v.note,courses:v.courses,exp:v.exp?new Date(v.exp+'T23:59:59+06:00').getTime():0,blocked:!!v.blocked,added:(u&&u.added)||Date.now(),updated:Date.now()};
+    const up={['users/'+nk]:rec};if(k&&k!==nk)up['users/'+k]=null;
+    return fbDo(FB.update(up),u?'আপডেট হয়েছে ✓':'ইউজার যোগ হয়েছে ✓');
+  });
+}
+function editCourse(cid){
+  const c=cid?S.courses[cid]:null;
+  form(c?'কোর্স তথ্য':'নতুন কোর্স',[
+    {k:'title',label:'কোর্সের নাম *',value:c&&c.title},
+    {k:'desc',label:'ছোট বিবরণ',type:'textarea',value:c&&c.desc,rows:2},
+    {k:'price',label:'মূল্য (লকড কার্ডে দেখাবে)',value:c&&c.price,ph:'যেমন: ৳ ১৫০০'},
+    {k:'badge',label:'ব্যাজ',value:c&&c.badge,ph:'যেমন: Live, New, Bonus'},
+    {k:'icon',label:'আইকন (ইমোজি)',value:c&&c.icon,ph:'🎓'}
+  ],async v=>{
+    if(!v.title){toast('কোর্সের নাম দিন');return false}
+    if(c){const b='courses/'+cid+'/';return fbDo(FB.update({[b+'title']:v.title,[b+'desc']:v.desc,[b+'price']:v.price,[b+'badge']:v.badge,[b+'icon']:v.icon}),'সেভ হয়েছে ✓')}
+    const id=nid('c'),order=Math.max(0,...courseList().map(x=>x.order||0))+1;
+    const ok=await fbDo(FB.update({['courses/'+id]:{title:v.title,desc:v.desc,price:v.price,badge:v.badge,icon:v.icon,order,meta:{total:0}}}),'কোর্স তৈরি হয়েছে ✓');
+    if(ok){S.ecid=id;rr()}return ok;
+  });
+}
+function editSubject(si){
+  const subs=subjectsOf(S.ecid),s=si!=null?subs[si]:null;
+  form(s?'বিষয় এডিট':'নতুন বিষয়',[{k:'name',label:'বিষয়ের নাম *',value:s&&s.name,ph:'যেমন: Bangla'},{k:'pdf',label:'লেকচার শিট PDF / Google Drive লিংক',value:s&&s.pdf,ph:'https://drive.google.com/…'}],v=>{
+    if(!v.name){toast('নাম দিন');return false}
+    if(s){s.name=v.name;s.pdf=v.pdf}else subs.push({id:nid('s'),name:v.name,pdf:v.pdf,lessons:[]});
+    return saveCourse(S.ecid,subs);
+  });
+}
+function editLesson(si,li){
+  const subs=subjectsOf(S.ecid),s=subs[si],l=li!=null?s.lessons[li]:null;
+  form(l?'ক্লাস এডিট':'নতুন ক্লাস — '+s.name,[{k:'t',label:'ক্লাসের নাম *',value:l?l.t:'Lesson '+String(s.lessons.length+1).padStart(2,'0')},{k:'v',label:'YouTube লিংক বা ভিডিও ID *',value:l&&l.v,ph:'https://youtu.be/…',hint:'পুরো লিংক পেস্ট করলেই হবে, ID নিজে থেকে বের হবে'},{k:'off',label:'🚫 আপাতত বন্ধ রাখুন (শীঘ্রই আসছে)',type:'toggle',value:l&&l.off}],v=>{
+    const id=ytId(v.v);if(!v.t||!id){toast(!v.t?'নাম দিন':'সঠিক YouTube লিংক দিন');return false}
+    if(l){l.t=v.t;l.v=id;l.off=v.off}else s.lessons.push({id:nid('l'),t:v.t,v:id,off:v.off});
+    return saveCourse(S.ecid,subs);
+  });
+}
+function bulkLessons(si){
+  const subs=subjectsOf(S.ecid),s=subs[si];
+  form('একসাথে অনেক ক্লাস — '+s.name,[{k:'b',label:'প্রতি লাইনে একটি:  নাম | YouTube লিংক',type:'textarea',rows:8,ph:'Lesson 01 | https://youtu.be/xxxxxxxxxxx\nLesson 02 | https://youtu.be/yyyyyyyyyyy\nhttps://youtu.be/zzzzzzzzzzz'}],v=>{
+    let n=s.lessons.length,bad=0;const add=[];
+    v.b.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{
+      const parts=line.split('|').map(x=>x.trim());let t,id;
+      if(parts.length>1){t=parts[0];id=ytId(parts.slice(1).join('|'))}else{id=ytId(parts[0]);t=''}
+      if(!id){bad++;return}n++;add.push({id:nid('l'),t:t||'Lesson '+String(n).padStart(2,'0'),v:id});
+    });
+    if(!add.length){toast('কোনো সঠিক লিংক পাওয়া যায়নি');return false}
+    s.lessons.push(...add);if(bad)setTimeout(()=>toast(bad+' টি লাইন বাদ গেছে (ভুল লিংক)'),2700);
+    return saveCourse(S.ecid,subs);
+  });
+}
+function doExport(){
+  const data={type:'lms-backup',ver:APP_VER,at:new Date().toISOString(),courses:S.courses,content:S.content,users:S.users,settings:S.settings};
+  const b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='lms-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function doImport(file){
+  let d;try{d=JSON.parse(await file.text())}catch(x){toast('ফাইলটি সঠিক JSON নয়');return}
+  if(!d||!d.courses){toast('এটি সঠিক ব্যাকআপ ফাইল নয়');return}
+  const nc=Object.keys(d.courses).length,nu=Object.keys(d.users||{}).length;
+  const ok=await ask('ইমপোর্ট নিশ্চিত করুন',`${bn(nc)} টি কোর্স${nu?` ও ${bn(nu)} জন ইউজার`:''} ইমপোর্ট হবে। একই ID এর কোর্স থাকলে সেগুলো প্রতিস্থাপিত হবে। অন্য কোর্স/ইউজার মুছবে না।`,'ইমপোর্ট করুন');
+  if(!ok)return;
+  const up={};Object.entries(d.courses).forEach(([k,v])=>{up['courses/'+k]=v});Object.entries(d.content||{}).forEach(([k,v])=>{up['content/'+k]=v});
+  Object.entries(d.users||{}).forEach(([k,v])=>{up['users/'+k]=v});if(d.settings&&!Object.keys(S.settings||{}).length)up['settings']=d.settings;
+  fbDo(FB.update(up),'ইমপোর্ট সম্পন্ন ✓');
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('[data-a]');
+  if(!t){if(ev.target.id==='dlg')closeDlg();if(ev.target.id==='player')closePlayer();return}
+  if(t.tagName==='A')return;
+  const a=t.dataset.a,d=t.dataset;
+  switch(a){
+    case 'login':window.FB?FB.login():toast('ইন্টারনেট সংযোগ চেক করুন');break;
+    case 'logout':if(await ask('লগআউট','আপনি কি লগআউট করতে চান?','লগআউট',true))window.FB&&FB.logout();break;
+    case 'nav':S.view=d.v;S.q='';window.scrollTo(0,0);rr();break;
+    case 'open':S.view='course';S.cid=d.id;S.openSub=null;window.scrollTo(0,0);rr();break;
+    case 'unlock':contactDlg(d.id);break;
+    case 'contact':contactDlg(null);break;
+    case 'sub':{const el=t.closest('.subj');const op=el.classList.contains('open');document.querySelectorAll('.subj.open').forEach(x=>x.classList.remove('open'));if(!op)el.classList.add('open');S.openSub=op?'':d.v;break}
+    case 'play':openPlayer(d.c,d.l);break;
+    case 'pnav':{if(!PL)break;const live=PL.s.lessons.filter(l=>!l.off&&l.v),k=live.findIndex(l=>l.id===PL.lid)+Number(d.v);if(live[k])openPlayer(PL.cid,live[k].id);break}
+    case 'pclose':closePlayer();break;
+    case 'link':window.open(d.v,'_blank','noopener');break;
+    case 'copy':try{await navigator.clipboard.writeText(d.v);toast('কপি হয়েছে ✓')}catch(x){toast(d.v)}break;
+    case 'install':installApp();break;
+    case 'noinst':LS.set('lms_noinst',Date.now()+7*864e5);rr();break;
+    case 'update':updateApp();break;
+    case 'dlgx':closeDlg();break;
+    case 'dlgok':if(DLG){t.disabled=true;const r=await DLG();t.disabled=false;if(r!==false)closeDlg()}break;
+    /* admin */
+    case 'atab':S.atab=d.v;S.ecid=null;rr();break;
+    case 'uf':S.uf=d.v;rr();break;
+    case 'uedit':editUser(d.k||null,d.new,d.name);break;
+    case 'udel':{const u=S.users[d.k];if(await ask('ইউজার ডিলিট',`<b>${e(u.email)}</b> কে মুছে ফেলবেন? সে আর কোনো কোর্স দেখতে পারবে না।`,'ডিলিট',true))fbDo(FB.update({['users/'+d.k]:null}),'ডিলিট হয়েছে');break}
+    case 'ublock':{const u=S.users[d.k];fbDo(FB.update({['users/'+d.k+'/blocked']:!u.blocked,['users/'+d.k+'/updated']:Date.now()}),u.blocked?'আনব্লক হয়েছে':'ব্লক হয়েছে');break}
+    case 'cedit':editCourse(d.id||null);break;
+    case 'ced':S.ecid=d.id||null;window.scrollTo(0,0);rr();break;
+    case 'cmove':{const cs=courseList(),i=cs.findIndex(c=>c.id===d.id),j=i+Number(d.v);if(!cs[j])break;const up={};cs.forEach((c,x)=>up['courses/'+c.id+'/order']=x+1);up['courses/'+cs[i].id+'/order']=j+1;up['courses/'+cs[j].id+'/order']=i+1;fbDo(FB.update(up));break}
+    case 'cdel':{const c=S.courses[d.id];if(await ask('কোর্স ডিলিট',`“${e(c.title)}” কোর্স ও এর সব ক্লাস চিরতরে মুছে যাবে। নিশ্চিত?`,'ডিলিট',true)){const up={['courses/'+d.id]:null,['content/'+d.id]:null};Object.entries(S.users||{}).forEach(([k,u])=>{if(u.courses&&u.courses[d.id])up['users/'+k+'/courses/'+d.id]=null});if(await fbDo(FB.update(up),'কোর্স ডিলিট হয়েছে')){S.ecid=null;rr()}}break}
+    case 'sedit':editSubject(d.s!=null?Number(d.s):null);break;
+    case 'smove':{const subs=subjectsOf(S.ecid),i=Number(d.s),j=i+Number(d.v);if(!subs[j])break;[subs[i],subs[j]]=[subs[j],subs[i]];saveCourse(S.ecid,subs);break}
+    case 'sdel':{const subs=subjectsOf(S.ecid),s=subs[Number(d.s)];if(await ask('বিষয় ডিলিট',`“${e(s.name)}” ও এর ${bn(s.lessons.length)} টি ক্লাস মুছে যাবে।`,'ডিলিট',true)){subs.splice(Number(d.s),1);saveCourse(S.ecid,subs)}break}
+    case 'ledit':editLesson(Number(d.s),d.l!=null?Number(d.l):null);break;
+    case 'lbulk':bulkLessons(Number(d.s));break;
+    case 'loff':{const subs=subjectsOf(S.ecid),l=subs[Number(d.s)].lessons[Number(d.l)];l.off=!l.off;saveCourse(S.ecid,subs);break}
+    case 'lmove':{const subs=subjectsOf(S.ecid),L=subs[Number(d.s)].lessons,i=Number(d.l),j=i+Number(d.v);if(!L[j])break;[L[i],L[j]]=[L[j],L[i]];saveCourse(S.ecid,subs);break}
+    case 'ldel':{const subs=subjectsOf(S.ecid),L=subs[Number(d.s)].lessons;if(await ask('ক্লাস ডিলিট',`“${e(L[Number(d.l)].t)}” মুছে ফেলবেন?`,'ডিলিট',true)){L.splice(Number(d.l),1);saveCourse(S.ecid,subs)}break}
+    case 'ssave':fbDo(FB.set('settings',{appName:$('#s_appName').value.trim(),notice:$('#s_notice').value.trim(),wa:$('#s_wa').value.trim(),contact:$('#s_contact').value.trim()}),'সেটিংস সেভ হয়েছে ✓');break;
+    case 'import':$('#fileIn').value='';$('#fileIn').click();break;
+    case 'export':doExport();break;
+  }
+});
+$('#fileIn').addEventListener('change',ev=>{const f=ev.target.files[0];if(f)doImport(f)});
+document.addEventListener('input',ev=>{
+  if(ev.target.id==='q'){S.q=ev.target.value;render.focusQ=true;rr()}
+  if(ev.target.id==='uq'){S.uq=ev.target.value;render.focusU=true;rr()}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(PL)closePlayer();else if($('#dlg').classList.contains('show'))closeDlg()}});
+window.addEventListener('online',()=>{rr();checkUpd(true)});window.addEventListener('offline',rr);
+
+/* ---------------- cache (fast start + offline) ---------------- */
+let cT=0;
+function saveCache(){clearTimeout(cT);cT=setTimeout(()=>{if(!S.user)return;
+  const content={};if(!S.isAdmin)Object.keys(S.content||{}).forEach(k=>{if(hasAccess(k))content[k]=S.content[k]});
+  LS.set('lms_cache',{user:S.user,isAdmin:S.isAdmin,me:S.me===undefined?null:S.me,courses:S.courses,settings:S.settings,progress:S.progress,content})},400)}
+function loadCache(){const c=LS.get('lms_cache',null);if(!c||!c.user)return false;Object.assign(S,{user:c.user,isAdmin:c.isAdmin,me:c.me,courses:c.courses||{},settings:c.settings||{},progress:c.progress||{},content:c.content||{}});render();return true}
+
+/* ---------------- bridge called by Firebase module ---------------- */
+window.APP={
+  signedIn(u){
+    const prev=S.user&&S.user.email;
+    if(prev!==u.email)Object.assign(S,{me:undefined,courses:{},content:{},progress:{},users:{},profiles:{},allProgress:{},view:'home'});
+    S.user=u;S.isAdmin=u.admin;if(u.admin)S.me={admin:true};render();
+  },
+  signedOut(msg){
+    LS.del('lms_cache');Object.assign(S,{user:null,isAdmin:false,me:undefined,courses:{},content:{},progress:{},users:{},profiles:{},allProgress:{},view:'home',live:false});
+    $('#lname').textContent=appName();$('#lmsg').textContent=msg||'';show('login');
+  },
+  set(k,v){S[k]=v;if(k==='courses')S.live=true;saveCache();if(!PL)rr()},
+  setContent(cid,v){if(v)S.content[cid]=v;else delete S.content[cid];saveCache();if(!PL)rr()},
+  loginError(m){$('#lmsg').textContent=m}
+};
+
+/* ---------------- install (PWA) ---------------- */
+let DP=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();DP=ev;rr()});
+window.addEventListener('appinstalled',()=>{DP=null;toast('অ্যাপ ইনস্টল হয়েছে ✓');rr()});
+function installApp(){
+  if(DP){DP.prompt();DP.userChoice.finally(()=>{DP=null;rr()});return}
+  if(isIOS())openDlg(`<h3>iPhone এ ইনস্টল</h3><ol class="mu" style="margin:12px 0 0 18px;line-height:2"><li>Safari তে এই সাইট খুলুন</li><li>নিচের Share ⬆️ বাটন চাপুন</li><li>“Add to Home Screen” চাপুন</li></ol><div class="dlg-f"><button class="btn btn-gold" data-a="dlgx">বুঝেছি</button></div>`);
+  else toast('ব্রাউজারের মেনু (⋮) থেকে “Install app” চাপুন');
+}
+
+/* ---------------- updates (same system as My-Hisab) ---------------- */
+const vcmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0};
+async function doUpdate(btn){
+  if(!navigator.onLine){toast('ইন্টারনেট সংযোগ নেই');return}
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spin sm"></span> আপডেট হচ্ছে…'}
+  try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(x){}
+  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(x){}
+  try{await fetch(location.pathname,{cache:'reload'})}catch(x){}
+  const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString());
+}
+async function updateApp(){
+  if(!navigator.onLine){toast('ইন্টারনেট সংযোগ নেই');return}
+  const btn=$('#ub');if(btn)btn.innerHTML='<span class="spin sm"></span> চেক হচ্ছে…';
+  CK=0;await checkUpd(true);
+  if(!PN){if(btn)btn.innerHTML=`✓ সর্বশেষ ভার্সনে আছেন <span class="mu" style="font-size:.8rem">v${APP_VER}</span>`;
+    if(await ask('আপডেট','আপনি সর্বশেষ ভার্সন (v'+APP_VER+') ব্যবহার করছেন। তবুও রিফ্রেশ করবেন?','রিফ্রেশ'))doUpdate()}
+}
+let PN=false,PV='',SNZ=0,CK=0;
+function showUpd(){if($('#up')||Date.now()<SNZ)return;
+  const d=document.createElement('div');d.id='up';
+  d.innerHTML=`<div class="upc"><div class="ui">🚀</div><h2>নতুন আপডেট এসেছে</h2><p class="mu">${PV?'নতুন ভার্সন (v'+e(PV)+') প্রস্তুত। ':''}সর্বশেষ ফিচার পেতে এখনই আপডেট করুন। আপনার কোনো ডাটা মুছবে না।</p><button class="btn btn-gold btn-block" style="margin-top:18px;padding:13px" onclick="doUpdate(this)">এখনই আপডেট করুন</button><button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="skipUpd()">পরে</button></div>`;
+  document.body.appendChild(d)}
+function skipUpd(){SNZ=Date.now()+5*60000;const d=$('#up');d&&d.remove()}
+function markUpd(v){PN=true;PV=v||PV||'';showUpd()}
+async function checkUpd(force){
+  if(PN||!navigator.onLine||!/^https?:/.test(location.protocol)||Date.now()-CK<(force?10000:55000))return;CK=Date.now();
+  try{const r=await fetch(location.pathname+'?cv='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const m=(await r.text()).match(/APP_VER\s*=\s*'(\d[\d.]*)'/);if(m&&vcmp(m[1],APP_VER)>0)markUpd(m[1])}catch(x){}
+}
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(x){}
+    r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)markUpd('')})})}).catch(()=>{});
+  setTimeout(()=>checkUpd(true),3000);setInterval(()=>{PN?showUpd():checkUpd(false)},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)PN?showUpd():checkUpd(true)});
+}
+if(/[?&]v=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.hash);
+
+/* ---------------- basic copy protection ---------------- */
+window.addEventListener('contextmenu',ev=>{if(!ev.target.closest('input,textarea'))ev.preventDefault()});
+document.addEventListener('keydown',ev=>{const k=(ev.key||'').toLowerCase();
+  if(ev.key==='F12'||(ev.ctrlKey&&(k==='u'||k==='s'))||(ev.ctrlKey&&ev.shiftKey&&(k==='i'||k==='j'||k==='c'))){ev.preventDefault();ev.stopImmediatePropagation()}},true);
+
+/* ---------------- boot ---------------- */
+if(!loadCache())setTimeout(()=>{if(!S.user&&!$('#boot').classList.contains('hide'))show('login')},6000);
+</script>
+
+<script type="module">
+/* =====================================================================
+   FIREBASE — আপনার My-Hisab প্রজেক্টই ব্যবহার করা হয়েছে।
+   ডাটা থাকবে আলাদা "lms" নোডে, My-Hisab এর ডাটায় হাত দেবে না।
+   ===================================================================== */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,onValue,set,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyB8vfE8TStwGHo1g27Oy5unfun8hvJo3ks",
+  authDomain:"my-app242.firebaseapp.com",
+  databaseURL:"https://my-app242-default-rtdb.firebaseio.com",
+  projectId:"my-app242",
+  storageBucket:"my-app242.firebasestorage.app",
+  messagingSenderId:"606734103296",
+  appId:"1:606734103296:web:c6a276829eed68290439e5"
+};
+// ⚠️ এখানে অ্যাডমিনের (আপনার) Gmail বসান — database.rules.json এও একই ইমেইল দিতে হবে
+const ADMIN="ADMIN_EMAIL_HERE";
+const ROOT="lms";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+const R=p=>ref(db,p?ROOT+'/'+p:ROOT);
+const ekey=m=>String(m||'').trim().toLowerCase().replace(/\./g,',');
+const ER={'auth/popup-closed-by-user':'লগইন বাতিল হয়েছে','auth/unauthorized-domain':'এই ডোমেইন Firebase এ authorized নয় (Authentication → Settings → Authorized domains)','auth/network-request-failed':'ইন্টারনেট সংযোগ নেই','auth/cancelled-popup-request':'আবার চেষ্টা করুন'};
+
+let subs=[],csubs={},hb=0,beatFn=null;
+const offAll=()=>{subs.forEach(f=>{try{f()}catch(x){}});subs=[];Object.values(csubs).forEach(f=>{try{f()}catch(x){}});csubs={};clearInterval(hb);if(beatFn)document.removeEventListener('visibilitychange',beatFn);beatFn=null};
+
+window.FB={
+  login(){APP.loginError('');const pr=new GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+    signInWithPopup(auth,pr).catch(x=>{if(x.code==='auth/popup-blocked'||x.code==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,pr);APP.loginError(ER[x.code]||('ত্রুটি: '+x.code))})},
+  logout(){signOut(auth)},
+  set:(p,v)=>set(R(p),v),
+  update:o=>update(R(),o),
+  progress:(lid,t)=>auth.currentUser?set(R('progress/'+auth.currentUser.uid+'/'+lid),t):Promise.resolve()
+};
+getRedirectResult(auth).catch(x=>APP.loginError(ER[x.code]||''));
+
+function activeCourses(me){if(!me||me.blocked||(me.exp&&me.exp<Date.now()))return [];return Object.keys(me.courses||{})}
+function syncContent(me){
+  const want=new Set(activeCourses(me));
+  Object.keys(csubs).forEach(cid=>{if(!want.has(cid)){csubs[cid]();delete csubs[cid];APP.setContent(cid,null)}});
+  want.forEach(cid=>{if(csubs[cid])return;
+    csubs[cid]=onValue(R('content/'+cid),s=>APP.setContent(cid,s.val()||{subjects:[]}),()=>{delete csubs[cid];APP.setContent(cid,null)})});
+}
+
+onAuthStateChanged(auth,u=>{
+  offAll();
+  if(!u){APP.signedOut();return}
+  const email=(u.email||'').toLowerCase(),adm=email===ADMIN.toLowerCase();
+  APP.signedIn({uid:u.uid,email,name:u.displayName||'',photo:u.photoURL||'',admin:adm});
+  const L=(p,cb)=>subs.push(onValue(R(p),s=>cb(s.val()),err=>console.warn(p,err.code)));
+  L('courses',v=>APP.set('courses',v||{}));
+  L('settings',v=>APP.set('settings',v||{}));
+  L('progress/'+u.uid,v=>APP.set('progress',v||{}));
+  if(adm){
+    L('content',v=>APP.set('content',v||{}));
+    L('users',v=>APP.set('users',v||{}));
+    L('profiles',v=>APP.set('profiles',v||{}));
+    L('progress',v=>APP.set('allProgress',v||{}));
+  }else{
+    L('users/'+ekey(email),v=>{APP.set('me',v);syncContent(v)});
+  }
+  // last-seen heartbeat (অ্যাডমিন প্যানেলে "অনলাইন" দেখানোর জন্য)
+  const pr=R('profiles/'+u.uid);
+  beatFn=()=>{if(!document.hidden)set(pr,{email,name:u.displayName||'',photo:u.photoURL||'',seen:serverTimestamp()}).catch(()=>{})};
+  beatFn();hb=setInterval(beatFn,60000);
+  document.addEventListener('visibilitychange',beatFn);
+});
+</script>
+</body>
+</html>
