@@ -295,7 +295,7 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px calc(100px + var(--safe-b)
    APP VERSION — নতুন আপডেট দিলে এই নম্বর বাড়িয়ে দিন (যেমন .01 → .02)
    তাহলে সবার ফোনে "নতুন আপডেট" পপআপ আসবে।
    ===================================================================== */
-const APP_VER='2026.12.03.01';
+const APP_VER='2026.12.03.03';
 
 /* ---------------- helpers ---------------- */
 const $=s=>document.querySelector(s);
@@ -378,6 +378,14 @@ function render(){
 }
 let rT=0;function rr(){cancelAnimationFrame(rT);rT=requestAnimationFrame(render)}
 
+function errBox(){
+  const d=S.dbErr;if(!d)return '';
+  let msg;
+  if(d.code==='ADMIN_NOT_SET')msg=`<b>অ্যাডমিন ইমেইল বসানো হয়নি।</b><br>index.html এ <code>ADMIN_EMAIL_HERE</code> এর জায়গায় আপনার Gmail বসিয়ে আবার আপলোড করুন। আপনি এখন লগইন আছেন: <b>${e(S.user.email)}</b>`;
+  else if(d.code==='PERMISSION_DENIED')msg=`<b>Firebase ডাটাবেস অ্যাক্সেস দিচ্ছে না (PERMISSION_DENIED)।</b><br>Firebase Console → Realtime Database → Rules এ <code>lms</code> রুলস যোগ করে <b>Publish</b> করুন। রুলস ফাইলে <code>ADMIN_EMAIL_HERE</code> এর জায়গায় আপনার Gmail বসাতে ভুলবেন না।<br><span class="mu">লগইন ইমেইল: ${e(S.user.email)} • অ্যাডমিন ইমেইল (index.html): ${e(d.admin)}</span>`;
+  else msg=`<b>ডাটাবেস ত্রুটি:</b> ${e(d.code)} (${e(d.p)})`;
+  return `<div class="notice" style="background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.35);white-space:normal"><span>⚠️</span><div>${msg}</div></div>`;
+}
 function noticeBox(){const n=(S.settings||{}).notice;return n?`<div class="notice"><span>📢</span><div>${e(n)}</div></div>`:''}
 
 function courseCard(c,i){
@@ -406,7 +414,7 @@ function vHome(){
   const mine=cs.filter(c=>hasAccess(c.id)),locked=cs.filter(c=>!hasAccess(c.id));
   const watched=Object.keys(S.progress||{}).length,totalMine=mine.reduce((a,c)=>a+courseStats(c.id).total,0);
   const first=(S.user.name||'').split(' ')[0]||'বন্ধু';
-  let h=installBox()+noticeBox();
+  let h=errBox()+installBox()+noticeBox();
   h+=`<div class="hero fadein"><div class="row" style="justify-content:space-between;align-items:flex-start">
     <div><div class="mu" style="font-size:.9rem">স্বাগতম 👋</div><h1>${e(first)}</h1></div>${S.me===undefined&&!S.isAdmin?'<span class="spin sm"></span>':stChip(st)}</div>`;
   if(st==='active'&&S.me.exp)h+=`<div class="mu row" style="margin-top:8px;font-size:.85rem">মেয়াদ: ${fmtDate(S.me.exp)} পর্যন্ত</div>`;
@@ -513,6 +521,7 @@ function vAdmin(){
   const tabs=[['dash','📈 ড্যাশবোর্ড'],['users','👥 ইউজার'],['courses','📚 কোর্স'],['settings','⚙️ সেটিংস']];
   let h=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 class="disp" style="font-size:1.4rem">অ্যাডমিন প্যানেল</h2><span class="chip ${S.live?'ok':'warn'}">${S.live?'● লাইভ':'সংযোগ হচ্ছে…'}</span></div>`;
   h+=`<div class="atabs">${tabs.map(([k,l])=>`<button class="${S.atab===k?'on':''}" data-a="atab" data-v="${k}">${l}</button>`).join('')}</div>`;
+  h+=errBox();
   if(S.atab==='users')h+=aUsers();
   else if(S.atab==='courses')h+=S.ecid?aEditor():aCourses();
   else if(S.atab==='settings')h+=aSettings();
@@ -831,7 +840,9 @@ window.APP={
   },
   set(k,v){S[k]=v;if(k==='courses')S.live=true;saveCache();if(!PL)rr()},
   setContent(cid,v){if(v)S.content[cid]=v;else delete S.content[cid];saveCache();if(!PL)rr()},
-  loginError(m){$('#lmsg').textContent=m}
+  loginError(m){$('#lmsg').textContent=m},
+  dbOk(){if(S.dbErr&&S.dbErr.code!=='ADMIN_NOT_SET'){S.dbErr=null;rr()}},
+  dbError(p,code,adm,admin){if(S.dbErr&&S.dbErr.code==='ADMIN_NOT_SET'&&code!=='ADMIN_NOT_SET')return;S.dbErr={p,code,adm,admin};S.live=true;rr()}
 };
 
 /* ---------------- install (PWA) ---------------- */
@@ -894,21 +905,20 @@ if(!loadCache())setTimeout(()=>{if(!S.user&&!$('#boot').classList.contains('hide
 
 <script type="module">
 /* =====================================================================
-   FIREBASE — আপনার My-Hisab প্রজেক্টই ব্যবহার করা হয়েছে।
-   ডাটা থাকবে আলাদা "lms" নোডে, My-Hisab এর ডাটায় হাত দেবে না।
+   FIREBASE — classroom-edde0 প্রজেক্ট
    ===================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getDatabase,ref,onValue,set,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig={
-  apiKey:"AIzaSyB8vfE8TStwGHo1g27Oy5unfun8hvJo3ks",
-  authDomain:"my-app242.firebaseapp.com",
-  databaseURL:"https://my-app242-default-rtdb.firebaseio.com",
-  projectId:"my-app242",
-  storageBucket:"my-app242.firebasestorage.app",
-  messagingSenderId:"606734103296",
-  appId:"1:606734103296:web:c6a276829eed68290439e5"
+  apiKey:"AIzaSyCYelSxXQcn-_wkg90vraWvMwnopLnoHNE",
+  authDomain:"classroom-edde0.firebaseapp.com",
+  databaseURL:"https://classroom-edde0-default-rtdb.firebaseio.com",
+  projectId:"classroom-edde0",
+  storageBucket:"classroom-edde0.firebasestorage.app",
+  messagingSenderId:"859782025524",
+  appId:"1:859782025524:web:69a5d2852cee01e11b9561"
 };
 // ⚠️ এখানে অ্যাডমিনের (আপনার) Gmail বসান — database.rules.json এও একই ইমেইল দিতে হবে
 const ADMIN="ADMIN_EMAIL_HERE";
@@ -945,17 +955,18 @@ onAuthStateChanged(auth,u=>{
   if(!u){APP.signedOut();return}
   const email=(u.email||'').toLowerCase(),adm=email===ADMIN.toLowerCase();
   APP.signedIn({uid:u.uid,email,name:u.displayName||'',photo:u.photoURL||'',admin:adm});
-  const L=(p,cb)=>subs.push(onValue(R(p),s=>cb(s.val()),err=>console.warn(p,err.code)));
+  const L=(p,cb,onErr)=>subs.push(onValue(R(p),s=>{APP.dbOk();cb(s.val())},err=>{console.warn(p,err.code);APP.dbError(p,err.code,adm,ADMIN);onErr&&onErr()}));
   L('courses',v=>APP.set('courses',v||{}));
   L('settings',v=>APP.set('settings',v||{}));
   L('progress/'+u.uid,v=>APP.set('progress',v||{}));
+  if(ADMIN==='ADMIN_EMAIL_HERE')APP.dbError('config','ADMIN_NOT_SET',false,ADMIN);
   if(adm){
     L('content',v=>APP.set('content',v||{}));
     L('users',v=>APP.set('users',v||{}));
     L('profiles',v=>APP.set('profiles',v||{}));
     L('progress',v=>APP.set('allProgress',v||{}));
   }else{
-    L('users/'+ekey(email),v=>{APP.set('me',v);syncContent(v)});
+    L('users/'+ekey(email),v=>{APP.set('me',v);syncContent(v)},()=>APP.set('me',null));
   }
   // last-seen heartbeat (অ্যাডমিন প্যানেলে "অনলাইন" দেখানোর জন্য)
   const pr=R('profiles/'+u.uid);
