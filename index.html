@@ -295,7 +295,7 @@ main{max-width:1180px;margin:0 auto;padding:18px 16px calc(100px + var(--safe-b)
    APP VERSION — নতুন আপডেট দিলে এই নম্বর বাড়িয়ে দিন (যেমন .01 → .02)
    তাহলে সবার ফোনে "নতুন আপডেট" পপআপ আসবে।
    ===================================================================== */
-const APP_VER='2026.12.03.03';
+const APP_VER='2026.12.03.04';
 
 /* ---------------- helpers ---------------- */
 const $=s=>document.querySelector(s);
@@ -381,8 +381,8 @@ let rT=0;function rr(){cancelAnimationFrame(rT);rT=requestAnimationFrame(render)
 function errBox(){
   const d=S.dbErr;if(!d)return '';
   let msg;
-  if(d.code==='ADMIN_NOT_SET')msg=`<b>অ্যাডমিন ইমেইল বসানো হয়নি।</b><br>index.html এ <code>ADMIN_EMAIL_HERE</code> এর জায়গায় আপনার Gmail বসিয়ে আবার আপলোড করুন। আপনি এখন লগইন আছেন: <b>${e(S.user.email)}</b>`;
-  else if(d.code==='PERMISSION_DENIED')msg=`<b>Firebase ডাটাবেস অ্যাক্সেস দিচ্ছে না (PERMISSION_DENIED)।</b><br>Firebase Console → Realtime Database → Rules এ <code>lms</code> রুলস যোগ করে <b>Publish</b> করুন। রুলস ফাইলে <code>ADMIN_EMAIL_HERE</code> এর জায়গায় আপনার Gmail বসাতে ভুলবেন না।<br><span class="mu">লগইন ইমেইল: ${e(S.user.email)} • অ্যাডমিন ইমেইল (index.html): ${e(d.admin)}</span>`;
+  if(d.code==='ADMIN_NOT_SET')msg=`<b>অ্যাডমিন ইমেইল বসানো হয়নি।</b><br>index.html এ <code>ADMIN</code> লাইনে আপনার Gmail বসিয়ে আবার আপলোড করুন। আপনি এখন লগইন আছেন: <b>${e(S.user.email)}</b>`;
+  else if(d.code==='PERMISSION_DENIED')msg=`<b>Firebase ডাটাবেস অ্যাক্সেস দিচ্ছে না (PERMISSION_DENIED)।</b><br>Firebase Console → Realtime Database → Rules এ <code>lms</code> রুলস যোগ করে <b>Publish</b> করুন। রুলস ফাইলে অ্যাডমিন Gmail ঠিক আছে কিনা দেখুন।<br><span class="mu">লগইন ইমেইল: ${e(S.user.email)} • অ্যাডমিন ইমেইল (index.html): ${e(d.admin)}</span>`;
   else msg=`<b>ডাটাবেস ত্রুটি:</b> ${e(d.code)} (${e(d.p)})`;
   return `<div class="notice" style="background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.35);white-space:normal"><span>⚠️</span><div>${msg}</div></div>`;
 }
@@ -921,7 +921,7 @@ const firebaseConfig={
   appId:"1:859782025524:web:69a5d2852cee01e11b9561"
 };
 // ⚠️ এখানে অ্যাডমিনের (আপনার) Gmail বসান — database.rules.json এও একই ইমেইল দিতে হবে
-const ADMIN="ADMIN_EMAIL_HERE";
+const ADMIN="arafatahmed.cit.bd@gmail.com";
 const ROOT="lms";
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
@@ -959,7 +959,6 @@ onAuthStateChanged(auth,u=>{
   L('courses',v=>APP.set('courses',v||{}));
   L('settings',v=>APP.set('settings',v||{}));
   L('progress/'+u.uid,v=>APP.set('progress',v||{}));
-  if(ADMIN==='ADMIN_EMAIL_HERE')APP.dbError('config','ADMIN_NOT_SET',false,ADMIN);
   if(adm){
     L('content',v=>APP.set('content',v||{}));
     L('users',v=>APP.set('users',v||{}));
